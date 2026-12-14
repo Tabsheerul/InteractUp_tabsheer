@@ -9,9 +9,8 @@ Redesigned web experience for **InteractUp** (`6,000+ Members • 45+ Campuses �
 - **WebGL2 Ink-Bleed Theme Switcher**: Organic FBM fractal noise ink-bleed shader toggling between **Daylight Mode** (`#f5f2ea`) and **Midnight Neon** (`#070910`).
 - **Interactive Speaking & Community Labs**: 30-Second Speak Booth diagnostics, 3D Certificate Streak Arena, Pan-India Pulse Cobe Globe locked across 6 India hubs, 13 ease-in-out Specialized Ecosystem accordions, and University Immersion Calculator.
 - **Round-1 Deliverables (`deliverables/`)**:
+  - `InteractUp-Round1-Master-Submission.docx` — Single compiled Round-1 Word document containing all required links, Project Documentation, and Tools & AI Disclosure
   - `InteractUp-Walkthrough-Video.mp4` — Remotion + Edge TTS narrated product demo (`remotion/`)
-  - `InteractUp-Project-Documentation.docx` — Full concept, UX decisions, architecture & optimization guide
-  - `InteractUp-Tools-And-AI-Disclosure.docx` — Complete stack, tools & AI disclosure Word file
 
 ## Running Locally
 
