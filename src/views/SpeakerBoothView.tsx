@@ -11,9 +11,18 @@ const PROMPTS = [
 ];
 
 export function SpeakerBoothView() {
+  const initialSharedPrompt =
+    typeof window !== 'undefined' ? window.sessionStorage.getItem('interactup_booth_prompt') : null;
   const [prompt, setPrompt] = useState(
-    'Click "Start Recording" to generate challenge topic...'
+    initialSharedPrompt || 'Click "Start Recording" to generate challenge topic...'
   );
+  const usingSharedPromptRef = useRef(Boolean(initialSharedPrompt));
+
+  useEffect(() => {
+    if (initialSharedPrompt) {
+      window.sessionStorage.removeItem('interactup_booth_prompt');
+    }
+  }, [initialSharedPrompt]);
   const [isRecording, setIsRecording] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(30);
   const [fillerCount, setFillerCount] = useState(0);
@@ -112,7 +121,10 @@ export function SpeakerBoothView() {
   };
 
   const startChallenge = async () => {
-    const nextPrompt = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+    const nextPrompt = usingSharedPromptRef.current
+      ? prompt
+      : PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+    usingSharedPromptRef.current = false;
     setPrompt(nextPrompt);
     setSecondsLeft(30);
     setFillerCount(0);

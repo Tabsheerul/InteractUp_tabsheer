@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import SplitType from 'split-type';
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Shuffle, Timer, RotateCcw, Sparkles } from 'lucide-react';
 import { gsap } from '../lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { useScrollParallax } from '../lib/useScrollParallax';
@@ -139,6 +139,327 @@ function FeaturedEventCard() {
   );
 }
 
+const GENZ_PROMPT_DECKS = [
+  {
+    id: 'hottake',
+    label: '🔥 Hot Take Debate',
+    prompts: [
+      'Should AI coding & writing tools be allowed in college exams—or do they dull original thinking?',
+      'Are campus grades losing weight compared to building real public projects in college?',
+      'Should first-year students optimize for clubs & speaking before chasing corporate internships?',
+      'Unpopular opinion: Listening calmly wins more debates than speaking loudly.',
+    ],
+  },
+  {
+    id: 'pitch',
+    label: '🚀 30s Startup Pitch',
+    prompts: [
+      'Pitch a late-night campus peer tutoring app to an impatient seed investor in 30 seconds.',
+      'Your micro-brand got 10k reels views but zero sales—pitch your turnaround plan right now.',
+      'Explain why an ordinary college problem deserves a national startup.',
+      'Turn your favorite hostel frustration into a venture idea in three crisp sentences.',
+    ],
+  },
+  {
+    id: 'curveball',
+    label: '💼 Panel Curveball',
+    prompts: [
+      'An interviewer interrupts you mid-answer: "Everyone says that. Give me your real story." Go.',
+      'Defend your biggest failure from last semester as your best leadership lesson.',
+      'A teammate freezes on stage during a live pitch—smoothly bridge the mic in 20 seconds.',
+      'Convince a skeptical dean why students across Engineering, Medical, Law & Arts need one speaking club.',
+    ],
+  },
+  {
+    id: 'openmic',
+    label: '🎙️ Campus Open Mic',
+    prompts: [
+      'The moment I walked onto a stage scared—and what happened right after I spoke.',
+      'One city or campus memory that completely rewired how you talk to strangers.',
+      'What a 10-minute conversation with a random peer taught you that no textbook covered.',
+      'Tell the room one ambitious goal you refuse to downplay anymore.',
+    ],
+  },
+];
+
+const GENZ_VIBE_POLLS = [
+  {
+    id: 'stage-vs-script',
+    question: 'Fastest cheat-code to beat stage fear?',
+    options: [
+      { key: 'a', label: 'Raw 60s weekend extempore', baseVotes: 142 },
+      { key: 'b', label: 'Mirror rehearsing 10 times', baseVotes: 64 },
+    ],
+  },
+  {
+    id: 'linkedin-signal',
+    question: 'What actually gets replies from seniors & founders?',
+    options: [
+      { key: 'a', label: 'Proof of work + real curiosity', baseVotes: 189 },
+      { key: 'b', label: 'Formal copy-paste templates', baseVotes: 38 },
+    ],
+  },
+  {
+    id: 'weekend-energy',
+    question: 'Pick your ideal Saturday cohort room:',
+    options: [
+      { key: 'a', label: 'Spicy debate + chai meetup', baseVotes: 164 },
+      { key: 'b', label: 'Live startup roast & pitch', baseVotes: 118 },
+    ],
+  },
+];
+
+function GenZStageLounge({ onOpenBooth }: { onOpenBooth: () => void }) {
+  const [deckIdx, setDeckIdx] = useState(0);
+  const [promptIdx, setPromptIdx] = useState(0);
+  const [seconds, setSeconds] = useState(30);
+  const [timerActive, setTimerActive] = useState(false);
+  const [votes, setVotes] = useState<Record<string, 'a' | 'b'>>(() => {
+    try {
+      const saved = window.localStorage.getItem('interactup_genz_polls_v1');
+      return saved ? (JSON.parse(saved) as Record<string, 'a' | 'b'>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    if (!timerActive) return;
+    if (seconds <= 0) {
+      setTimerActive(false);
+      return;
+    }
+    const id = window.setTimeout(() => setSeconds((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [timerActive, seconds]);
+
+  const deck = GENZ_PROMPT_DECKS[deckIdx];
+  const currentPrompt = deck.prompts[promptIdx % deck.prompts.length];
+
+  const spinPrompt = () => {
+    setTimerActive(false);
+    setSeconds(30);
+    setPromptIdx((i) => (i + 1) % deck.prompts.length);
+  };
+
+  const castVote = (pollId: string, option: 'a' | 'b') => {
+    setVotes((prev) => {
+      const next = { ...prev, [pollId]: option };
+      try {
+        window.localStorage.setItem('interactup_genz_polls_v1', JSON.stringify(next));
+      } catch {
+        // Ignore private browsing quota errors
+      }
+      return next;
+    });
+  };
+
+  const launchBoothWithPrompt = () => {
+    try {
+      window.sessionStorage.setItem('interactup_booth_prompt', currentPrompt);
+    } catch {
+      // Ignore storage failures
+    }
+    onOpenBooth();
+  };
+
+  return (
+    <section id="home-genz-lounge" className="relative space-y-8">
+      <div
+        aria-hidden="true"
+        data-parallax="-55"
+        data-parallax-x="-32"
+        className="pointer-events-none hidden lg:block absolute -top-10 left-0 font-display font-extrabold text-[8.5rem] leading-none text-[var(--text-primary)]/[0.04] select-none"
+      >
+        04
+      </div>
+
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--accent-green)]">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>INTERACTIVE STAGE WARMUP • FOR STUDENTS &amp; GEN-Z BUILDERS</span>
+          </div>
+          <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em]">
+            SPIN A STAGE PROMPT. CHECK THE VIBE.
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+            Warm up before joining a weekend debate or fluency batch: draw an impromptu prompt,
+            beat the 30-second countdown, or vote on what campus creators actually care about.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Interactive Prompt Roulette + Live 30s Mini Timer */}
+        <div
+          data-parallax="18"
+          className="lg:col-span-7 iu-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 border-[var(--accent-violet)]/35"
+        >
+          <div className="space-y-5">
+            <div className="flex flex-wrap gap-2">
+              {GENZ_PROMPT_DECKS.map((d, idx) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => {
+                    setDeckIdx(idx);
+                    setPromptIdx(0);
+                    setTimerActive(false);
+                    setSeconds(30);
+                  }}
+                  className={`px-3.5 py-2 rounded-full text-xs font-display font-bold border cursor-pointer transition-colors ${
+                    deckIdx === idx
+                      ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
+                      : 'iu-hairline text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="rounded-2xl bg-[var(--bg-subtle)] border iu-hairline p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px] text-[var(--text-muted)]">
+                <span>
+                  PROMPT {promptIdx + 1} / {deck.prompts.length}
+                </span>
+                <span
+                  className={`px-2.5 py-0.5 rounded-full border iu-hairline font-bold tabular-nums ${
+                    timerActive
+                      ? 'text-[var(--accent-amber)] border-[var(--accent-amber)]/50'
+                      : 'text-[var(--accent-green)]'
+                  }`}
+                >
+                  {String(seconds).padStart(2, '0')}s
+                </span>
+              </div>
+
+              <div className="font-editorial text-xl sm:text-2xl leading-snug text-[var(--text-primary)] min-h-[72px]">
+                &ldquo;{currentPrompt}&rdquo;
+              </div>
+
+              <div className="h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[var(--accent-violet)] to-[var(--accent-green)] transition-all duration-300"
+                  style={{ width: `${(seconds / 30) * 100}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={spinPrompt}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border iu-hairline bg-[var(--bg-elevated)] text-xs font-display font-bold cursor-pointer hover:border-[var(--border-strong)]"
+            >
+              <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Spin Prompt</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (seconds <= 0) setSeconds(30);
+                setTimerActive((v) => !v);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--accent-violet)] text-white text-xs font-display font-bold cursor-pointer hover:opacity-90"
+            >
+              <Timer className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{timerActive ? 'Pause 30s' : seconds <= 0 ? 'Restart 30s' : 'Start 30s Drill'}</span>
+            </button>
+            {seconds < 30 && (
+              <button
+                type="button"
+                aria-label="Reset 30s timer"
+                onClick={() => {
+                  setTimerActive(false);
+                  setSeconds(30);
+                }}
+                className="p-2.5 rounded-full border iu-hairline cursor-pointer hover:border-[var(--border-strong)]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={launchBoothWithPrompt}
+              className="ml-auto inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-display font-bold cursor-pointer hover:opacity-90"
+            >
+              <span>Practice in Speak Booth</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Interactive Campus Vibe Polls */}
+        <div data-parallax="-14" className="lg:col-span-5 flex flex-col justify-between gap-4">
+          {GENZ_VIBE_POLLS.map((poll) => {
+            const chosen = votes[poll.id];
+            const totalA = poll.options[0].baseVotes + (chosen === 'a' ? 1 : 0);
+            const totalB = poll.options[1].baseVotes + (chosen === 'b' ? 1 : 0);
+            const total = totalA + totalB;
+            const pctA = Math.round((totalA / total) * 100);
+            const pctB = 100 - pctA;
+
+            return (
+              <div key={poll.id} className="iu-card rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-display font-bold text-sm">{poll.question}</div>
+                  {chosen && (
+                    <span className="font-mono-tech text-[10px] text-[var(--accent-green)] shrink-0">
+                      {total} votes
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  {poll.options.map((opt) => {
+                    const pct = opt.key === 'a' ? pctA : pctB;
+                    const isSelected = chosen === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => castVote(poll.id, opt.key as 'a' | 'b')}
+                        className={`relative w-full text-left rounded-xl border px-3.5 py-2.5 overflow-hidden cursor-pointer transition-colors ${
+                          isSelected
+                            ? 'border-[var(--accent-violet)]'
+                            : 'iu-hairline hover:border-[var(--border-strong)]'
+                        }`}
+                      >
+                        {chosen && (
+                          <span
+                            aria-hidden="true"
+                            className={`absolute inset-y-0 left-0 transition-all duration-500 ${
+                              isSelected ? 'bg-[var(--accent-violet)]/20' : 'bg-[var(--bg-subtle)]'
+                            }`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        )}
+                        <span className="relative z-10 flex items-center justify-between gap-3 text-xs">
+                          <span className={isSelected ? 'font-bold text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}>
+                            {opt.label}
+                          </span>
+                          {chosen && (
+                            <span className="font-mono-tech font-bold text-[11px] tabular-nums">
+                              {pct}%
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({
   theme,
   onNavigate,
@@ -202,15 +523,15 @@ export function HomeView({
       if (curveArchRef.current && heroWrapRef.current) {
         gsap.fromTo(
           curveArchRef.current,
-          { scaleX: 0.94, y: 12 },
+          { scale: 1, y: 0 },
           {
-            scaleX: 1.03,
-            y: 0,
+            scale: 0.985,
+            y: -10,
             ease: 'none',
             scrollTrigger: {
               trigger: heroWrapRef.current,
               start: 'top top',
-              end: 'bottom 45%',
+              end: 'bottom top',
               scrub: 0.45,
             },
           }
@@ -285,125 +606,122 @@ export function HomeView({
   return (
     <div ref={pageRootRef} className="pb-12">
       {/* =========================================================
-          A. DIRECT-SCROLL HERO + KINETIC ASTROLABE + NARROWER BOTTOM ARCH
+          A. SWEEPING BOTTOM-CURVED HERO STAGE + ROYAL INDIGO BAR (JOBY SILHOUETTE)
          ========================================================= */}
-      <section
-        ref={heroWrapRef}
-        className="relative min-h-[calc(100vh-12px)] bg-[var(--bg-primary)] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-0"
-      >
-        <Suspense fallback={null}>
-          <HeroStageAudit3D theme={theme} dropProgressRef={dropProgressRef} />
-        </Suspense>
-
+      <section ref={heroWrapRef} className="relative bg-[#4338ca] flex flex-col">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[62%]"
-          style={{
-            background:
-              theme === 'daylight'
-                ? 'linear-gradient(90deg, rgba(245,242,234,0.97) 0%, rgba(245,242,234,0.88) 58%, rgba(245,242,234,0) 100%)'
-                : 'linear-gradient(90deg, rgba(7,9,16,0.97) 0%, rgba(7,9,16,0.86) 58%, rgba(7,9,16,0) 100%)',
-          }}
-        />
+          ref={curveArchRef}
+          className="relative bg-[var(--bg-primary)] rounded-b-[48px] sm:rounded-b-[76px] lg:rounded-b-[108px] shadow-[0_24px_60px_rgba(10,12,28,0.2)] overflow-hidden min-h-[calc(100vh-74px)] sm:min-h-[calc(100vh-84px)] flex items-center pt-20 sm:pt-24 pb-10 sm:pb-12 will-change-transform"
+        >
+          <Suspense fallback={null}>
+            <HeroStageAudit3D theme={theme} dropProgressRef={dropProgressRef} />
+          </Suspense>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto w-full my-auto px-6 sm:px-10 xl:pl-[256px] py-6 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-3.5 sm:space-y-4 max-w-[530px]">
-            <div className="inline-block px-3 py-1 rounded-full border iu-hairline bg-[var(--bg-elevated)] text-[10px] font-mono-tech font-semibold tracking-wider text-[var(--accent-violet)]">
-              GLOBAL &amp; PAN-INDIA ECOSYSTEM • 6,000+ MEMBERS • 45+ CAMPUSES
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[62%]"
+            style={{
+              background:
+                theme === 'daylight'
+                  ? 'linear-gradient(90deg, rgba(245,242,234,0.97) 0%, rgba(245,242,234,0.88) 58%, rgba(245,242,234,0) 100%)'
+                  : 'linear-gradient(90deg, rgba(7,9,16,0.97) 0%, rgba(7,9,16,0.86) 58%, rgba(7,9,16,0) 100%)',
+            }}
+          />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 xl:pl-[256px] py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-3.5 sm:space-y-4 max-w-[530px]">
+              <div className="inline-block px-3 py-1 rounded-full border iu-hairline bg-[var(--bg-elevated)] text-[10px] font-mono-tech font-semibold tracking-wider text-[var(--accent-violet)]">
+                GLOBAL &amp; PAN-INDIA ECOSYSTEM • 6,000+ MEMBERS • 45+ CAMPUSES
+              </div>
+
+              <h1
+                ref={heroTitleRef}
+                className="font-display text-[1.5rem] sm:text-[1.95rem] xl:text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.03em]"
+              >
+                YOU DON&apos;T HAVE TO BE{' '}
+                <span className="underline decoration-[var(--accent-violet)] decoration-4 underline-offset-4">
+                  GREAT TO START,
+                </span>{' '}
+                BUT YOU HAVE TO{' '}
+                <span className="underline decoration-[var(--accent-green)] decoration-4 underline-offset-4">
+                  START TO BE GREAT.
+                </span>
+              </h1>
+
+              <p className="text-xs sm:text-[13px] xl:text-sm text-[var(--text-secondary)] leading-relaxed">
+                A 100% free global public speaking &amp; leadership community built for students
+                across every discipline (Engineering, Medical, Law, Management, Commerce, Arts &amp;
+                Sciences), working professionals, and founders to conquer stage fear, master
+                impromptu speaking and debates, execute live industry projects, and connect
+                worldwide.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('matchmaker')}
+                  className="px-4 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-display font-bold tracking-wide cursor-pointer hover:opacity-90 transition-opacity"
+                >
+                  Find Your Circle
+                </button>
+                <a
+                  href={EXTERNAL_LINKS.whatsappGroup}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-full bg-[#16a34a] text-white text-xs font-display font-bold tracking-wide hover:opacity-90 transition-opacity"
+                >
+                  Join Official WhatsApp
+                </a>
+                <a
+                  href={EXTERNAL_LINKS.linkedinCompany}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-full border iu-hairline bg-[var(--bg-elevated)] text-xs font-display font-bold tracking-wide hover:border-[var(--border-strong)]"
+                >
+                  Follow on LinkedIn
+                </a>
+              </div>
+
+              {/* Verbatim 3-Column Audience Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 border-t iu-hairline pt-2.5 gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('booth')}
+                  className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
+                >
+                  <div className="font-display font-bold text-[11px]">🎙️ For Students</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">
+                    Free Clubs &amp; Debates
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('immersion')}
+                  className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
+                >
+                  <div className="font-display font-bold text-[11px]">🏛️ For Colleges</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Campus Chapters</div>
+                </button>
+                <a
+                  href="#home-live-projects-section"
+                  className="text-left block hover:text-[var(--accent-violet)] transition-colors"
+                >
+                  <div className="font-display font-bold text-[11px]">💼 Live Projects</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">Pan-India Execution</div>
+                </a>
+              </div>
             </div>
 
-            <h1
-              ref={heroTitleRef}
-              className="font-display text-[1.5rem] sm:text-[1.95rem] xl:text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.03em]"
-            >
-              YOU DON&apos;T HAVE TO BE{' '}
-              <span className="underline decoration-[var(--accent-violet)] decoration-4 underline-offset-4">
-                GREAT TO START,
-              </span>{' '}
-              BUT YOU HAVE TO{' '}
-              <span className="underline decoration-[var(--accent-green)] decoration-4 underline-offset-4">
-                START TO BE GREAT.
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-[13px] xl:text-sm text-[var(--text-secondary)] leading-relaxed">
-              A 100% free global public speaking &amp; leadership community built for students
-              across every discipline (Engineering, Medical, Law, Management, Commerce, Arts &amp;
-              Sciences), working professionals, and founders to conquer stage fear, master
-              impromptu speaking and debates, execute live industry projects, and connect
-              worldwide.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <button
-                type="button"
-                onClick={() => onNavigate('matchmaker')}
-                className="px-4 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-display font-bold tracking-wide cursor-pointer hover:opacity-90 transition-opacity"
-              >
-                Find Your Circle
-              </button>
-              <a
-                href={EXTERNAL_LINKS.whatsappGroup}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-full bg-[#16a34a] text-white text-xs font-display font-bold tracking-wide hover:opacity-90 transition-opacity"
-              >
-                Join Official WhatsApp
-              </a>
-              <a
-                href={EXTERNAL_LINKS.linkedinCompany}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-full border iu-hairline bg-[var(--bg-elevated)] text-xs font-display font-bold tracking-wide hover:border-[var(--border-strong)]"
-              >
-                Follow on LinkedIn
-              </a>
+            <div className="lg:col-span-6 hidden sm:block">
+              <HeroPromptSlider />
             </div>
-
-            {/* Verbatim 3-Column Audience Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 border-t iu-hairline pt-2.5 gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('booth')}
-                className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
-              >
-                <div className="font-display font-bold text-[11px]">🎙️ For Students</div>
-                <div className="text-[11px] text-[var(--text-secondary)]">
-                  Free Clubs &amp; Debates
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('immersion')}
-                className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
-              >
-                <div className="font-display font-bold text-[11px]">🏛️ For Colleges</div>
-                <div className="text-[11px] text-[var(--text-secondary)]">Campus Chapters</div>
-              </button>
-              <a
-                href="#home-live-projects-section"
-                className="text-left block hover:text-[var(--accent-violet)] transition-colors"
-              >
-                <div className="font-display font-bold text-[11px]">💼 Live Projects</div>
-                <div className="text-[11px] text-[var(--text-secondary)]">Pan-India Execution</div>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 hidden sm:block">
-            <HeroPromptSlider />
           </div>
         </div>
 
-        {/* Sleek Narrower Centered Bottom Arch Bridge (Zero Clipped Text, Direct Scroll) */}
-        <div className="relative z-10 w-full flex justify-center pt-2 px-4">
-          <div
-            ref={curveArchRef}
-            className="relative w-full max-w-[740px] rounded-t-[26px] sm:rounded-t-[36px] bg-[#4338ca] text-[#f5f4df] px-5 sm:px-8 py-3.5 sm:py-4 text-center shadow-[0_-10px_28px_rgba(67,56,202,0.16)] will-change-transform origin-bottom"
-          >
-            <div className="font-mono-tech text-[9.5px] sm:text-xs tracking-[0.14em] sm:tracking-[0.22em] leading-relaxed">
-              CONQUER STAGE FEAR • BUILD IN PUBLIC • LEAD ON CAMPUS
-            </div>
+        {/* Clean Unclipped Royal Indigo Footer Strip Beneath Rounded Hero */}
+        <div className="bg-[#4338ca] text-[#f5f4df] py-5 sm:py-6 px-4 text-center">
+          <div className="font-mono-tech text-[9.5px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em]">
+            CONQUER STAGE FEAR • BUILD IN PUBLIC • LEAD ON CAMPUS
           </div>
         </div>
       </section>
@@ -461,7 +779,7 @@ export function HomeView({
             <span className="font-mono-tech text-xs text-[var(--accent-violet)]">
               OUR WORK PROMISE
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em]">
+            <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em]">
               DEVELOPMENT &amp; HAPPINESS
             </h2>
           </div>
@@ -547,7 +865,7 @@ export function HomeView({
             <span className="font-mono-tech text-xs text-[var(--accent-amber)]">
               Active Competitions
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.04]">
+            <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.04]">
               DON&apos;T JUST WATCH. JUMP IN!
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -597,7 +915,7 @@ export function HomeView({
                   🇮🇳 Pan-India Reach (45+ Cities)
                 </span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
+              <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
                 Hands-On Live Projects Beyond Textbooks
               </h2>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -722,7 +1040,7 @@ export function HomeView({
               <div className="font-mono-tech text-xs text-[var(--accent-violet)]">
                 13+ Specialized Ecosystems
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em]">
+              <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em]">
                 EVERYTHING UNDER ONE ROOF
               </h2>
               <p className="text-sm text-[var(--text-secondary)]">
@@ -808,6 +1126,11 @@ export function HomeView({
             ))}
           </div>
         </section>
+
+        {/* =========================================================
+            F2. GEN-Z STAGE LOUNGE — PROMPT ROULETTE & CAMPUS VIBE CHECK
+           ========================================================= */}
+        <GenZStageLounge onOpenBooth={() => onNavigate('booth')} />
 
         {/* =========================================================
             G. CAMPUS CHAPTERS & ALL 7 BENEFITS THAT YOU CANNOT IGNORE
@@ -1043,7 +1366,7 @@ export function HomeView({
            ========================================================= */}
         <section id="portal" className="space-y-8">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em]">
+            <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em]">
               CENTRALIZED APPLICATION PORTAL
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
