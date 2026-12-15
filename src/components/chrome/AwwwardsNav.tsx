@@ -104,7 +104,7 @@ export function AwwwardsNav({
                 <Moon className="w-3.5 h-3.5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
               )}
               <span className="hidden md:inline">
-                {theme === 'midnight' ? 'DAYLIGHT MODE' : '🌙 MIDNIGHT NEON'}
+                {theme === 'midnight' ? 'DAYLIGHT MODE' : 'MIDNIGHT NEON'}
               </span>
             </button>
 
