@@ -1,5 +1,5 @@
 import React from 'react';
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { BrowserFrame } from '../components/BrowserFrame';
 import { GradientBackground } from '../components/GradientBackground';
 import { SyncedCaption } from '../components/SyncedCaption';
@@ -7,22 +7,22 @@ import { C } from '../constants';
 
 const FEATURE_BLOCKS = [
   {
-    kicker: '01 • LIVE VOICE CADENCE',
+    kicker: '01 • GEN-Z STAGE LOUNGE',
+    title: 'Prompt Roulette & Vibe Polls',
+    metric: 'Spin & Warm Up in 30s',
+    color: C.green,
+  },
+  {
+    kicker: '02 • LIVE VOICE CADENCE',
     title: '30-Second Speak Booth',
-    metric: '132 WPM • Filler Audit',
+    metric: 'Direct Prompt Handoff',
     color: C.violet,
   },
   {
-    kicker: '02 • THREE.JS TROPHY FORGE',
-    title: 'Certificate Streak Arena',
-    metric: 'Verified Rank Tiers',
+    kicker: '03 • TROPHY FORGE & GLOBE',
+    title: 'Streak Arena & 45+ Hubs',
+    metric: 'Three.js + Cobe Shader',
     color: C.amber,
-  },
-  {
-    kicker: '03 • COBE SPHERICAL SHADER',
-    title: 'Pan-India Pulse Globe',
-    metric: 'Delhi • Mumbai • Pune • Kolkata',
-    color: C.green,
   },
 ];
 
@@ -30,7 +30,7 @@ export const JourneyToolsScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const pulseScale = 1 + Math.sin((frame / fps) * 4) * 0.08;
+  const pulseScale = 1 + Math.sin((frame / fps) * 4) * 0.06;
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
@@ -41,49 +41,37 @@ export const JourneyToolsScene: React.FC = () => {
           position: 'relative',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           gap: 44,
-          padding: '0 100px',
+          padding: '0 80px',
         }}
       >
-        <div style={{ textAlign: 'center' }}>
+        <div style={{ width: 470, display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 15, color: C.green }}>
-            INTERACTIVE 3D &amp; AUDIO INSTRUMENTS
+            GEN-Z LOUNGE • 3D &amp; AUDIO INSTRUMENTS
           </div>
           <div
             style={{
               fontFamily: 'Inter, system-ui, sans-serif',
               fontWeight: 900,
-              fontSize: 58,
+              fontSize: 44,
               color: C.ink,
               letterSpacing: '-0.03em',
-              marginTop: 8,
+              lineHeight: 1.08,
             }}
           >
-            Built to Practice, Measure &amp; Connect
+            Built to Practice, Spin &amp; Connect
           </div>
-        </div>
 
-        <BrowserFrame url="interactup.in/#streak" width={1480} height={540}>
-          <div
-            style={{
-              height: '100%',
-              display: 'flex',
-              alignItems: 'stretch',
-              gap: 28,
-              padding: 40,
-              background: '#090c17',
-            }}
-          >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8 }}>
             {FEATURE_BLOCKS.map((item, idx) => {
-              const local = Math.max(0, frame - idx * 0.55 * fps);
+              const local = Math.max(0, frame - idx * 0.5 * fps);
               const opacity = interpolate(local, [0, 14], [0, 1], {
                 extrapolateLeft: 'clamp',
                 extrapolateRight: 'clamp',
               });
-              const y = interpolate(local, [0, 16], [28, 0], {
+              const y = interpolate(local, [0, 16], [24, 0], {
                 extrapolateLeft: 'clamp',
                 extrapolateRight: 'clamp',
                 easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -92,54 +80,46 @@ export const JourneyToolsScene: React.FC = () => {
                 <div
                   key={item.title}
                   style={{
-                    flex: 1,
-                    borderRadius: 24,
-                    padding: 34,
+                    borderRadius: 20,
+                    padding: '18px 22px',
                     background: C.card,
-                    border: `1px solid rgba(255,255,255,0.12)`,
+                    border: '1px solid rgba(255,255,255,0.12)',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between',
+                    gap: 8,
                     opacity,
                     translate: `0px ${y}px`,
                   }}
                 >
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: 'JetBrains Mono, monospace',
-                        fontSize: 14,
-                        color: item.color,
-                        marginBottom: 14,
-                      }}
-                    >
-                      {item.kicker}
-                    </div>
-                    <div style={{ fontWeight: 900, fontSize: 32, color: C.ink, lineHeight: 1.15 }}>
-                      {item.title}
-                    </div>
+                  <div
+                    style={{
+                      fontFamily: 'JetBrains Mono, monospace',
+                      fontSize: 13,
+                      color: item.color,
+                    }}
+                  >
+                    {item.kicker}
                   </div>
-
+                  <div style={{ fontWeight: 800, fontSize: 22, color: C.ink, lineHeight: 1.2 }}>
+                    {item.title}
+                  </div>
                   <div
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: 10,
-                      padding: '10px 16px',
-                      borderRadius: 999,
-                      background: 'rgba(255,255,255,0.06)',
-                      width: 'fit-content',
+                      gap: 8,
                       color: item.color,
                       fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: 700,
-                      scale: idx === 2 ? `${pulseScale}` : '1',
+                      scale: idx === 0 ? `${pulseScale}` : '1',
+                      transformOrigin: 'left center',
                     }}
                   >
                     <span
                       style={{
-                        width: 8,
-                        height: 8,
+                        width: 7,
+                        height: 7,
                         borderRadius: 99,
                         background: item.color,
                       }}
@@ -150,6 +130,13 @@ export const JourneyToolsScene: React.FC = () => {
               );
             })}
           </div>
+        </div>
+
+        <BrowserFrame url="interactup.in/#home-genz-lounge" width={1140} height={720}>
+          <Img
+            src={staticFile('screens/genz-lounge.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+          />
         </BrowserFrame>
       </div>
 

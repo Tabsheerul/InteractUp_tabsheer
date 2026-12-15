@@ -25,22 +25,22 @@ SCRIPTS = [
     (
         "turn",
         "turn",
-        "Meet InteractUp — redesigned as a tactile stage for six thousand members across forty-five campuses.",
+        "Meet InteractUp — redesigned as an open stage for six thousand members across forty-five campuses, anchored by a three-D astrolabe.",
     ),
     (
         "journeyNav",
         "journey",
-        "Glide across eleven stages along one curved orbital rail — with directional spatial motion and an ink-bleed shader switch.",
+        "Glide across eleven stages along one tall orbital rail — with directional transitions, parallax depth, and an ink-bleed shader switch.",
     ),
     (
         "journeyTools",
         "journey",
-        "Clock your cadence in the thirty-second Speak Booth, level up in the Streak Arena, and spin the Pan-India Pulse Globe.",
+        "Spin an impromptu prompt in the Gen-Z Stage Lounge, test your cadence in the Speak Booth, and level up in Streak Arena.",
     ),
     (
         "journeyEcosystem",
         "journey",
-        "From Delhi University Immersion cohorts to thirteen specialized student ecosystems — every pathway opens on demand.",
+        "From Delhi University Immersion cohorts with authentic campus highlights to thirteen living student ecosystems — every pathway opens on demand.",
     ),
     (
         "closing",

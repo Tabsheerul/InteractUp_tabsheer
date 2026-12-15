@@ -27,30 +27,30 @@ export const SCENES: Record<string, SceneTimingMeta> = {
   },
   "turn": {
     "start": 10.92,
-    "dur": 6.57,
-    "audioDur": 6.02,
+    "dur": 8.61,
+    "audioDur": 8.06,
     "act": "turn"
   },
   "journeyNav": {
-    "start": 16.99,
-    "dur": 7.53,
-    "audioDur": 6.98,
+    "start": 19.03,
+    "dur": 8.54,
+    "audioDur": 7.99,
     "act": "journey"
   },
   "journeyTools": {
-    "start": 24.02,
-    "dur": 6.74,
-    "audioDur": 6.19,
+    "start": 27.07,
+    "dur": 6.96,
+    "audioDur": 6.41,
     "act": "journey"
   },
   "journeyEcosystem": {
-    "start": 30.26,
-    "dur": 7.7,
-    "audioDur": 7.15,
+    "start": 33.53,
+    "dur": 8.73,
+    "audioDur": 8.18,
     "act": "journey"
   },
   "closing": {
-    "start": 37.46,
+    "start": 41.76,
     "dur": 9.62,
     "audioDur": 9.07,
     "act": "resolution"
@@ -204,7 +204,7 @@ export const AUDIO_TIMING: Record<string, { duration: number; words: WordTiming[
     ]
   },
   "turn": {
-    "duration": 6.024,
+    "duration": 8.064,
     "words": [
       {
         "text": "Meet",
@@ -218,68 +218,93 @@ export const AUDIO_TIMING: Record<string, { duration: number; words: WordTiming[
       },
       {
         "text": "redesigned",
-        "start": 1.29,
-        "end": 1.843
+        "start": 1.338,
+        "end": 1.915
       },
       {
         "text": "as",
-        "start": 1.855,
-        "end": 1.995
+        "start": 1.927,
+        "end": 2.067
       },
       {
-        "text": "a",
-        "start": 1.975,
-        "end": 2.115
+        "text": "an",
+        "start": 2.059,
+        "end": 2.199
       },
       {
-        "text": "tactile",
-        "start": 2.035,
-        "end": 2.432
+        "text": "open",
+        "start": 2.191,
+        "end": 2.444
       },
       {
         "text": "stage",
-        "start": 2.444,
-        "end": 2.828
+        "start": 2.456,
+        "end": 2.84
       },
       {
         "text": "for",
-        "start": 2.84,
-        "end": 2.997
+        "start": 2.852,
+        "end": 3.009
       },
       {
         "text": "six",
-        "start": 3.009,
-        "end": 3.333
+        "start": 3.021,
+        "end": 3.345
       },
       {
         "text": "thousand",
-        "start": 3.345,
-        "end": 3.658
+        "start": 3.357,
+        "end": 3.67
       },
       {
         "text": "members",
-        "start": 3.67,
-        "end": 3.97
+        "start": 3.682,
+        "end": 4.006
       },
       {
         "text": "across",
-        "start": 3.994,
-        "end": 4.367
+        "start": 4.03,
+        "end": 4.403
       },
       {
         "text": "forty-five",
-        "start": 4.379,
-        "end": 5.016
+        "start": 4.415,
+        "end": 5.1
       },
       {
         "text": "campuses",
-        "start": 5.028,
-        "end": 5.677
+        "start": 5.112,
+        "end": 5.749
+      },
+      {
+        "text": "anchored",
+        "start": 6.026,
+        "end": 6.362
+      },
+      {
+        "text": "by",
+        "start": 6.374,
+        "end": 6.53
+      },
+      {
+        "text": "a",
+        "start": 6.542,
+        "end": 6.682
+      },
+      {
+        "text": "three-D",
+        "start": 6.626,
+        "end": 7.083
+      },
+      {
+        "text": "astrolabe",
+        "start": 7.095,
+        "end": 7.72
       }
     ]
   },
   "journeyNav": {
-    "duration": 6.984,
+    "duration": 7.992,
     "words": [
       {
         "text": "Glide",
@@ -294,192 +319,207 @@ export const AUDIO_TIMING: Record<string, { duration: number; words: WordTiming[
       {
         "text": "eleven",
         "start": 0.737,
-        "end": 1.05
+        "end": 1.038
       },
       {
         "text": "stages",
-        "start": 1.062,
-        "end": 1.506
+        "start": 1.05,
+        "end": 1.494
       },
       {
         "text": "along",
         "start": 1.518,
-        "end": 1.879
+        "end": 1.867
       },
       {
         "text": "one",
-        "start": 1.891,
-        "end": 2.155
+        "start": 1.879,
+        "end": 2.095
       },
       {
-        "text": "curved",
-        "start": 2.167,
-        "end": 2.552
+        "text": "tall",
+        "start": 2.107,
+        "end": 2.42
       },
       {
         "text": "orbital",
-        "start": 2.576,
-        "end": 2.973
+        "start": 2.432,
+        "end": 2.78
       },
       {
         "text": "rail",
-        "start": 2.985,
-        "end": 3.285
+        "start": 2.792,
+        "end": 3.081
       },
       {
         "text": "with",
-        "start": 3.55,
-        "end": 3.69
+        "start": 3.381,
+        "end": 3.521
       },
       {
         "text": "directional",
-        "start": 3.694,
-        "end": 4.211
+        "start": 3.513,
+        "end": 4.042
       },
       {
-        "text": "spatial",
-        "start": 4.223,
-        "end": 4.631
+        "text": "transitions",
+        "start": 4.054,
+        "end": 4.775
       },
       {
-        "text": "motion",
-        "start": 4.643,
-        "end": 5.124
+        "text": "parallax",
+        "start": 5.016,
+        "end": 5.557
+      },
+      {
+        "text": "depth",
+        "start": 5.569,
+        "end": 5.917
       },
       {
         "text": "and",
-        "start": 5.172,
-        "end": 5.312
+        "start": 6.194,
+        "end": 6.334
       },
       {
         "text": "an",
-        "start": 5.304,
-        "end": 5.444
+        "start": 6.326,
+        "end": 6.466
       },
       {
         "text": "ink-bleed",
-        "start": 5.425,
-        "end": 5.797
+        "start": 6.446,
+        "end": 6.807
       },
       {
         "text": "shader",
-        "start": 5.809,
-        "end": 6.182
+        "start": 6.819,
+        "end": 7.191
       },
       {
         "text": "switch",
-        "start": 6.194,
-        "end": 6.638
+        "start": 7.203,
+        "end": 7.648
       }
     ]
   },
   "journeyTools": {
-    "duration": 6.192,
+    "duration": 6.408,
     "words": [
       {
-        "text": "Clock",
+        "text": "Spin",
         "start": 0.1,
-        "end": 0.388
+        "end": 0.412
+      },
+      {
+        "text": "an",
+        "start": 0.424,
+        "end": 0.565
+      },
+      {
+        "text": "impromptu",
+        "start": 0.509,
+        "end": 0.965
+      },
+      {
+        "text": "prompt",
+        "start": 0.977,
+        "end": 1.278
+      },
+      {
+        "text": "in",
+        "start": 1.29,
+        "end": 1.43
+      },
+      {
+        "text": "the",
+        "start": 1.35,
+        "end": 1.49
+      },
+      {
+        "text": "Gen-Z",
+        "start": 1.422,
+        "end": 1.795
+      },
+      {
+        "text": "Stage",
+        "start": 1.807,
+        "end": 2.155
+      },
+      {
+        "text": "Lounge",
+        "start": 2.167,
+        "end": 2.636
+      },
+      {
+        "text": "test",
+        "start": 2.901,
+        "end": 3.129
       },
       {
         "text": "your",
-        "start": 0.401,
-        "end": 0.54
+        "start": 3.141,
+        "end": 3.281
       },
       {
         "text": "cadence",
-        "start": 0.509,
-        "end": 0.881
+        "start": 3.249,
+        "end": 3.646
       },
       {
         "text": "in",
-        "start": 0.893,
-        "end": 1.033
+        "start": 3.658,
+        "end": 3.798
       },
       {
         "text": "the",
-        "start": 0.953,
-        "end": 1.093
-      },
-      {
-        "text": "thirty-second",
-        "start": 1.05,
-        "end": 1.711
+        "start": 3.73,
+        "end": 3.87
       },
       {
         "text": "Speak",
-        "start": 1.723,
-        "end": 2.047
+        "start": 3.802,
+        "end": 4.114
       },
       {
         "text": "Booth",
-        "start": 2.059,
-        "end": 2.396
-      },
-      {
-        "text": "level",
-        "start": 2.72,
-        "end": 2.973
-      },
-      {
-        "text": "up",
-        "start": 2.985,
-        "end": 3.125
-      },
-      {
-        "text": "in",
-        "start": 3.105,
-        "end": 3.245
-      },
-      {
-        "text": "the",
-        "start": 3.165,
-        "end": 3.305
-      },
-      {
-        "text": "Streak",
-        "start": 3.237,
-        "end": 3.513
-      },
-      {
-        "text": "Arena",
-        "start": 3.526,
-        "end": 3.934
+        "start": 4.126,
+        "end": 4.451
       },
       {
         "text": "and",
-        "start": 4.235,
-        "end": 4.375
+        "start": 4.739,
+        "end": 4.879
       },
       {
-        "text": "spin",
-        "start": 4.367,
-        "end": 4.607
+        "text": "level",
+        "start": 4.836,
+        "end": 5.112
       },
       {
-        "text": "the",
-        "start": 4.619,
-        "end": 4.759
+        "text": "up",
+        "start": 5.124,
+        "end": 5.268
       },
       {
-        "text": "Pan-India",
-        "start": 4.703,
-        "end": 5.232
+        "text": "in",
+        "start": 5.28,
+        "end": 5.42
       },
       {
-        "text": "Pulse",
-        "start": 5.244,
-        "end": 5.461
+        "text": "Streak",
+        "start": 5.376,
+        "end": 5.641
       },
       {
-        "text": "Globe",
-        "start": 5.473,
-        "end": 5.845
+        "text": "Arena",
+        "start": 5.653,
+        "end": 6.05
       }
     ]
   },
   "journeyEcosystem": {
-    "duration": 7.152,
+    "duration": 8.184,
     "words": [
       {
         "text": "From",
@@ -489,72 +529,92 @@ export const AUDIO_TIMING: Record<string, { duration: number; words: WordTiming[
       {
         "text": "Delhi",
         "start": 0.352,
-        "end": 0.641
+        "end": 0.629
       },
       {
         "text": "University",
-        "start": 0.653,
-        "end": 1.29
+        "start": 0.641,
+        "end": 1.278
       },
       {
         "text": "Immersion",
-        "start": 1.302,
-        "end": 1.699
+        "start": 1.29,
+        "end": 1.687
       },
       {
         "text": "cohorts",
-        "start": 1.711,
-        "end": 2.203
+        "start": 1.699,
+        "end": 2.191
+      },
+      {
+        "text": "with",
+        "start": 2.203,
+        "end": 2.348
+      },
+      {
+        "text": "authentic",
+        "start": 2.36,
+        "end": 2.792
+      },
+      {
+        "text": "campus",
+        "start": 2.804,
+        "end": 3.177
+      },
+      {
+        "text": "highlights",
+        "start": 3.189,
+        "end": 3.682
       },
       {
         "text": "to",
-        "start": 2.215,
-        "end": 2.355
+        "start": 3.694,
+        "end": 3.834
       },
       {
         "text": "thirteen",
-        "start": 2.348,
-        "end": 2.973
+        "start": 3.814,
+        "end": 4.427
       },
       {
-        "text": "specialized",
-        "start": 2.985,
-        "end": 3.634
+        "text": "living",
+        "start": 4.439,
+        "end": 4.655
       },
       {
         "text": "student",
-        "start": 3.646,
-        "end": 4.018
+        "start": 4.667,
+        "end": 5.04
       },
       {
         "text": "ecosystems",
-        "start": 4.03,
-        "end": 4.836
+        "start": 5.052,
+        "end": 5.857
       },
       {
         "text": "every",
-        "start": 5.124,
-        "end": 5.34
+        "start": 6.17,
+        "end": 6.386
       },
       {
         "text": "pathway",
-        "start": 5.352,
-        "end": 5.905
+        "start": 6.398,
+        "end": 6.951
       },
       {
         "text": "opens",
-        "start": 5.917,
-        "end": 6.242
+        "start": 6.963,
+        "end": 7.287
       },
       {
         "text": "on",
-        "start": 6.254,
-        "end": 6.394
+        "start": 7.3,
+        "end": 7.439
       },
       {
         "text": "demand",
-        "start": 6.35,
-        "end": 6.807
+        "start": 7.396,
+        "end": 7.84
       }
     ]
   },

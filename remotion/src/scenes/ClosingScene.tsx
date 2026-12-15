@@ -5,8 +5,8 @@ import { SyncedCaption } from '../components/SyncedCaption';
 import { C } from '../constants';
 
 const STACK = [
-  'React 19 + TypeScript',
-  'Three.js + PBR Metal',
+  'React 18 + TypeScript',
+  'Three.js Astrolabe & Forge',
   'WebGL2 Ink-Bleed GLSL',
   'GSAP ScrollTrigger Parallax',
   'Cobe Spherical Globe',

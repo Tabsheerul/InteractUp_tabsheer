@@ -56,7 +56,7 @@ export const TurnScene: React.FC = () => {
               letterSpacing: '0.18em',
             }}
           >
-            CURVED HERO • 3D STUDIO MIC
+            CURVED HERO • 3D ASTROLABE
           </div>
 
           <div
@@ -73,7 +73,7 @@ export const TurnScene: React.FC = () => {
           </div>
 
           <div style={{ fontSize: 21, color: '#e0e7ff', lineHeight: 1.5 }}>
-            100% free speaking labs, debates, live projects &amp; a Joby-inspired curved stage.
+            100% free speaking labs, debates, live projects &amp; an engaging Gen-Z campus stage.
           </div>
         </div>
 
