@@ -8,11 +8,11 @@ interface HeroStageAudit3DProps {
 
 /**
  * Builds a dark HDR studio environment with bright window cards (MengTo `3d-metal-material`
- * technique) so conductors reflect crisp specular window edges instead of grey blur.
+ * technique) so sculpted conductors and refractive glass catch crisp architectural reflections.
  */
 function buildStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   const studio = new THREE.Scene();
-  studio.background = new THREE.Color().setRGB(0.035, 0.038, 0.048, THREE.LinearSRGBColorSpace);
+  studio.background = new THREE.Color().setRGB(0.032, 0.036, 0.052, THREE.LinearSRGBColorSpace);
 
   const addCard = (
     w: number,
@@ -32,26 +32,21 @@ function buildStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
     studio.add(mesh);
   };
 
-  // 4x3 softbox window panes (crisp highlights on curved steel/brass)
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 4; col++) {
       addCard(
         0.95,
         1.1,
         [-4.5 + col * 1.22, 2.8 + row * 1.38, 4.6],
-        [0, 0.2, 0],
-        [3.4, 3.2, 2.8]
+        [0, 0.1, 0],
+        [3.3, 3.2, 3.0]
       );
     }
   }
-  // Cool cyan/violet side strip
-  addCard(2.8, 5.2, [6.2, 1.8, 2.2], [0, 0.2, 0], [0.55, 0.65, 1.05]);
-  // Warm amber key-rim strip from behind
-  addCard(2.2, 4.8, [2.2, 2.4, -5.6], [0, 0.2, 0], [1.6, 1.2, 0.8]);
-  // Top overhead fill card
-  addCard(7.5, 2.4, [0, 6.2, 0], [0, 0, 0], [0.6, 0.62, 0.72]);
-  // Subtle warm floor bounce
-  addCard(8.5, 8.5, [0, -4.2, 0], [0, 0, 0], [0.16, 0.12, 0.09]);
+  addCard(3.0, 5.2, [6.2, 1.6, 2.2], [0, 0, 0], [0.42, 0.95, 0.85]);
+  addCard(2.4, 4.8, [-4.2, 2.2, -4.8], [0, 0, 0], [1.1, 0.55, 1.9]);
+  addCard(7.5, 2.4, [0, 6.2, 0], [0, 0, 0], [0.7, 0.72, 0.88]);
+  addCard(8.5, 8.5, [0, -4.2, 0], [0, 0, 0], [0.18, 0.14, 0.25]);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
@@ -66,83 +61,11 @@ function buildStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   return target.texture;
 }
 
-/** Procedural woven steel wire-mesh normal & roughness maps for the microphone grille. */
-function createGrilleTextures(): { bumpMap: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture } {
-  const size = 256;
-  const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = size;
-  bumpCanvas.height = size;
-  const bCtx = bumpCanvas.getContext('2d')!;
-
-  const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = size;
-  roughCanvas.height = size;
-  const rCtx = roughCanvas.getContext('2d')!;
-
-  bCtx.fillStyle = '#18181b';
-  bCtx.fillRect(0, 0, size, size);
-  rCtx.fillStyle = '#9a9a9a';
-  rCtx.fillRect(0, 0, size, size);
-
-  const step = 16;
-  for (let y = 0; y < size; y += step) {
-    for (let x = 0; x < size; x += step) {
-      const grad = bCtx.createRadialGradient(
-        x + step * 0.5,
-        y + step * 0.5,
-        1,
-        x + step * 0.5,
-        y + step * 0.5,
-        step * 0.55
-      );
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.65, '#888888');
-      grad.addColorStop(1, '#101014');
-      bCtx.fillStyle = grad;
-      bCtx.beginPath();
-      bCtx.arc(x + step * 0.5, y + step * 0.5, step * 0.46, 0, Math.PI * 2);
-      bCtx.fill();
-
-      rCtx.fillStyle = (x + y) % (step * 2) === 0 ? '#323232' : '#565656';
-      rCtx.beginPath();
-      rCtx.arc(x + step * 0.5, y + step * 0.5, step * 0.34, 0, Math.PI * 2);
-      rCtx.fill();
-    }
-  }
-
-  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
-  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-  bumpMap.repeat.set(9, 6);
-
-  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
-  roughnessMap.repeat.set(9, 6);
-
-  return { bumpMap, roughnessMap };
-}
-
-/** Procedural brushed anodized metal roughness texture (horizontal lathe streaks). */
-function createBrushedTexture(): THREE.CanvasTexture {
-  const w = 256;
-  const h = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#525252';
-  ctx.fillRect(0, 0, w, h);
-
-  for (let y = 0; y < h; y++) {
-    const shade = 46 + Math.floor(Math.random() * 58);
-    ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-    ctx.fillRect(0, y, w, 1);
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 4);
-  return tex;
-}
-
+/**
+ * Interactive 3D Kinetic Voice & Campus Constellation Astrolabe:
+ * Symbolizes voices radiating outward, intersecting debate & leadership circles,
+ * and 45+ connected campus chapters orbiting an iridescent core.
+ */
 export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef(theme);
@@ -174,7 +97,7 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
     renderer.setPixelRatio(maxDpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.1;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = false;
     container.appendChild(renderer.domElement);
@@ -182,153 +105,114 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
     const envTex = buildStudioEnvironment(renderer);
     scene.environment = envTex;
 
-    const hemiLight = new THREE.HemisphereLight('#eef2ff', '#11131c', 0.45);
+    const hemiLight = new THREE.HemisphereLight('#eef2ff', '#11131c', 0.5);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight('#fff5e6', 2.4);
     keyLight.position.set(-4, 6.5, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.SpotLight('#8b5cf6', 24, 20, Math.PI * 0.25, 0.65, 1.5);
+    const rimLight = new THREE.SpotLight('#8b5cf6', 26, 20, Math.PI * 0.28, 0.65, 1.4);
     rimLight.position.set(4.5, 4, -3.5);
     scene.add(rimLight);
 
     // =====================================================
-    // PHOTOREALISTIC STUDIO CONDENSER MICROPHONE RIG
+    // KINETIC RESONANCE & CAMPUS CONSTELLATION ASTROLABE
     // =====================================================
-    const micRig = new THREE.Group();
-    micRig.position.set(1.8, -0.35, 0);
-    micRig.rotation.set(0.08, -0.45, 0.04);
-    scene.add(micRig);
+    const rig = new THREE.Group();
+    scene.add(rig);
 
-    const { bumpMap: grilleBump, roughnessMap: grilleRough } = createGrilleTextures();
-    const brushedMap = createBrushedTexture();
+    const indigoChromeMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color().setRGB(0.24, 0.22, 0.68, THREE.LinearSRGBColorSpace),
+      metalness: 0.92,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      iridescence: 0.65,
+      iridescenceIOR: 1.45,
+      envMap: envTex,
+      envMapIntensity: 1.25,
+    });
 
-    // True conductor linear F0 materials (MengTo `3d-metal-material`)
-    const steelMeshMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color().setRGB(0.58, 0.59, 0.62, THREE.LinearSRGBColorSpace),
+    const obsidianSteelMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color().setRGB(0.14, 0.15, 0.22, THREE.LinearSRGBColorSpace),
       metalness: 1.0,
-      roughness: 0.36,
-      roughnessMap: grilleRough,
-      bumpMap: grilleBump,
-      bumpScale: 0.032,
+      roughness: 0.18,
+      clearcoat: 0.6,
       envMap: envTex,
       envMapIntensity: 1.15,
     });
 
-    const gunmetalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color().setRGB(0.18, 0.19, 0.22, THREE.LinearSRGBColorSpace),
-      metalness: 1.0,
-      roughness: 0.28,
-      roughnessMap: brushedMap,
-      anisotropy: 0.85,
-      envMap: envTex,
-      envMapIntensity: 1.05,
-    });
-
-    const brassMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color().setRGB(0.89, 0.72, 0.36, THREE.LinearSRGBColorSpace),
+    const brassGoldMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color().setRGB(0.92, 0.75, 0.38, THREE.LinearSRGBColorSpace),
       metalness: 1.0,
       roughness: 0.16,
-      roughnessMap: brushedMap,
-      clearcoat: 0.2,
+      clearcoat: 0.4,
       envMap: envTex,
-      envMapIntensity: 1.1,
+      envMapIntensity: 1.2,
     });
 
-    const mattePlinthMat = new THREE.MeshStandardMaterial({
-      color: '#11131c',
-      metalness: 0.12,
-      roughness: 0.84,
-      roughnessMap: brushedMap,
+    const emeraldMat = new THREE.MeshStandardMaterial({
+      color: '#22c55e',
+      emissive: '#16a34a',
+      emissiveIntensity: 1.25,
+      roughness: 0.2,
+      metalness: 0.3,
     });
 
-    // 1. Acoustic Head Grille + Inner Dark Foam Pop Core
-    const innerFoam = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.42, 0.62, 12, 32),
-      new THREE.MeshStandardMaterial({ color: '#0b0c10', metalness: 0, roughness: 0.95 })
+    // 1. Layered Iridescent Voice Core + Glass Shell
+    const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 2), indigoChromeMat);
+    const coreShell = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.38, 0.11, 128, 24, 2, 3),
+      brassGoldMat
     );
-    innerFoam.position.y = 1.18;
-    micRig.add(innerFoam);
+    const innerGlowRing = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.015, 16, 72), emeraldMat);
+    innerGlowRing.rotation.x = Math.PI * 0.42;
+    rig.add(coreMesh, coreShell, innerGlowRing);
 
-    const headGrille = new THREE.Mesh(new THREE.CapsuleGeometry(0.48, 0.68, 24, 48), steelMeshMat);
-    headGrille.position.y = 1.18;
-    headGrille.castShadow = true;
-    micRig.add(headGrille);
-
-    // Dual Protective Grille Rim Bands (Beveled Tori)
-    const headBandMid = new THREE.Mesh(new THREE.TorusGeometry(0.485, 0.022, 18, 64), brassMat);
-    headBandMid.rotation.x = Math.PI * 0.5;
-    headBandMid.position.y = 1.16;
-    const headCollar = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.03, 18, 64), brassMat);
-    headCollar.rotation.x = Math.PI * 0.5;
-    headCollar.position.y = 0.82;
-    micRig.add(headBandMid, headCollar);
-
-    // 2. Brushed Anodized Mic Body + Recessed Gain Dial & Live Status LED
-    const micBody = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.39, 1.32, 48), gunmetalMat);
-    micBody.position.y = 0.15;
-    micBody.castShadow = true;
-    micRig.add(micBody);
-
-    const bodyBevelTop = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.45, 0.09, 48), gunmetalMat);
-    bodyBevelTop.position.y = 0.78;
-    const bodyBevelBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.31, 0.14, 48), brassMat);
-    bodyBevelBottom.position.y = -0.56;
-    micRig.add(bodyBevelTop, bodyBevelBottom);
-
-    // Recessed Live Stage Indicator Ring + Knurled Gain Knob
-    const statusLed = new THREE.Mesh(
-      new THREE.TorusGeometry(0.445, 0.012, 12, 64),
-      new THREE.MeshStandardMaterial({
-        color: '#22c55e',
-        emissive: '#22c55e',
-        emissiveIntensity: 1.8,
-      })
+    // 2. Three Precision Gyroscopic Orbital Rings (Speaking, Debate, Live Projects)
+    const outerGyro = new THREE.Group();
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.42, 0.032, 24, 96),
+      obsidianSteelMat
     );
-    statusLed.rotation.x = Math.PI * 0.5;
-    statusLed.position.y = 0.56;
+    outerGyro.add(outerRing);
 
-    const gainKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.08, 24), brassMat);
-    gainKnob.rotation.x = Math.PI * 0.5;
-    gainKnob.position.set(0, 0.22, 0.43);
-    micRig.add(statusLed, gainKnob);
-
-    // 3. Yoke U-Bracket + Thumb Screws + Heavy Weighted Stage Base
-    const yokeArmL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 1.25, 0.14), gunmetalMat);
-    yokeArmL.position.set(-0.56, -0.05, 0);
-    const yokeArmR = new THREE.Mesh(new THREE.BoxGeometry(0.075, 1.25, 0.14), gunmetalMat);
-    yokeArmR.position.set(0.56, -0.05, 0);
-    const yokeCross = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.09, 0.16), gunmetalMat);
-    yokeCross.position.set(0, -0.7, 0);
-
-    const screwL = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 20), brassMat);
-    screwL.rotation.z = Math.PI * 0.5;
-    screwL.position.set(-0.62, 0.18, 0);
-    const screwR = screwL.clone();
-    screwR.position.set(0.62, 0.18, 0);
-
-    const standStem = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.65, 32), gunmetalMat);
-    standStem.position.set(0, -1.04, 0);
-
-    const deskBase = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.96, 0.14, 64), mattePlinthMat);
-    deskBase.position.set(0, -1.42, 0);
-    deskBase.receiveShadow = true;
-
-    const baseBrassRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.016, 14, 72), brassMat);
-    baseBrassRing.rotation.x = Math.PI * 0.5;
-    baseBrassRing.position.set(0, -1.36, 0);
-
-    micRig.add(
-      yokeArmL,
-      yokeArmR,
-      yokeCross,
-      screwL,
-      screwR,
-      standStem,
-      deskBase,
-      baseBrassRing
+    const midGyro = new THREE.Group();
+    const midRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.16, 0.026, 22, 84),
+      brassGoldMat
     );
+    midGyro.add(midRing);
+
+    const innerGyro = new THREE.Group();
+    const innerOrbitalRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.95, 0.02, 20, 72),
+      indigoChromeMat
+    );
+    innerGyro.add(innerOrbitalRing);
+
+    // 8 Campus Milestone Nodes embedded onto the outer gyro ring
+    const nodeGeo = new THREE.SphereGeometry(0.055, 16, 16);
+    for (let i = 0; i < 8; i++) {
+      const theta = (i / 8) * Math.PI * 2;
+      const bead = new THREE.Mesh(nodeGeo, i % 2 === 0 ? emeraldMat : brassGoldMat);
+      bead.position.set(Math.cos(theta) * 1.42, Math.sin(theta) * 1.42, 0);
+      outerGyro.add(bead);
+    }
+
+    rig.add(outerGyro, midGyro, innerGyro);
+
+    // 3. Harmonic Kinetic Voice-Wave Halo (48 Instanced Audio-Frequency Pins around equator)
+    const barCount = 48;
+    const barGeo = new THREE.CapsuleGeometry(0.018, 0.14, 6, 12);
+    const waveHalo = new THREE.InstancedMesh(barGeo, emeraldMat, barCount);
+    const waveHaloGroup = new THREE.Group();
+    waveHaloGroup.rotation.set(0.32, 0.18, -0.18);
+    waveHaloGroup.add(waveHalo);
+    rig.add(waveHaloGroup);
+
+    const dummy = new THREE.Object3D();
 
     const pointer = { x: 0, y: 0, lx: 0, ly: 0 };
     let lerpedDrop = 0;
@@ -362,10 +246,9 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
       if (!isInView || document.hidden) return;
       rafId = requestAnimationFrame(renderFrame);
 
-      // Throttle subtle idle sway to ~30fps when pointer/scroll are settled; full 60fps during motion
       const isInteracting =
         now - lastInteractionTime < 900 || Math.abs(lerpedDrop - dropProgressRef.current) > 0.002;
-      if (!isInteracting && now - lastRenderTime < 32) return;
+      if (!isInteracting && now - lastRenderTime < 28) return;
       lastRenderTime = now;
 
       const delta = Math.min(clock.getDelta(), 0.05);
@@ -377,19 +260,62 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
       lerpedDrop = THREE.MathUtils.lerp(lerpedDrop, dropProgressRef.current, damp);
 
       const isNarrow = container.clientWidth < 900;
-      micRig.position.set(isNarrow ? 0.18 : 2.38, isNarrow ? -0.15 : 0.08, 0);
-      micRig.scale.setScalar(isNarrow ? 0.65 : 0.88);
+      rig.position.set(isNarrow ? 0.15 : 2.35, isNarrow ? 0.05 : 0.08, 0);
+      rig.scale.setScalar(isNarrow ? 0.62 : 0.88);
 
-      // Photographic 50mm dolly move during Hero Drop scroll
-      const camZ = 6.35 - lerpedDrop * 1.45;
-      const camY = 0.68 + lerpedDrop * 0.7 + pointer.ly * 0.2;
-      const camX = (isNarrow ? 0 : -0.12) + pointer.lx * 0.36;
+      // Gentle camera parallax as the user scrolls straight down (no zoom trap)
+      const camZ = 6.35 - lerpedDrop * 0.45;
+      const camY = 0.25 + lerpedDrop * 0.45 + pointer.ly * 0.22;
+      const camX = (isNarrow ? 0 : -0.1) + pointer.lx * 0.38;
       camera.position.set(camX, camY, camZ);
-      camera.lookAt(micRig.position.x * 0.46, 0.12 - lerpedDrop * 0.2, 0);
+      camera.lookAt(rig.position.x * 0.44, 0.05, 0);
 
       if (!prefersReduced) {
-        micRig.rotation.y = -0.45 + Math.sin(elapsed * 0.45) * 0.16 + pointer.lx * 0.3;
-        micRig.rotation.x = 0.06 + pointer.ly * 0.12;
+        const pointerBoost = Math.hypot(pointer.lx, pointer.ly) * 0.45;
+        rig.rotation.y = pointer.lx * 0.42 + Math.sin(elapsed * 0.35) * 0.14;
+        rig.rotation.x = pointer.ly * 0.25;
+
+        coreMesh.rotation.y = elapsed * 0.28;
+        coreShell.rotation.x = elapsed * 0.42;
+        coreShell.rotation.z = -elapsed * 0.24;
+        innerGlowRing.rotation.z = elapsed * 0.55;
+
+        outerGyro.rotation.set(
+          0.62 + Math.sin(elapsed * 0.4) * 0.15,
+          elapsed * 0.22,
+          0.25
+        );
+        midGyro.rotation.set(
+          -0.48 + elapsed * 0.18,
+          Math.cos(elapsed * 0.35) * 0.3,
+          -0.55
+        );
+        innerGyro.rotation.set(
+          0.95,
+          -elapsed * 0.36,
+          elapsed * 0.22
+        );
+
+        // Undulating 3D Acoustic Voice-Wave Halo around the astrolabe equator
+        waveHaloGroup.rotation.y = elapsed * 0.16;
+        for (let i = 0; i < barCount; i++) {
+          const angle = (i / barCount) * Math.PI * 2;
+          const radius = 1.66;
+          const wave =
+            0.75 +
+            0.65 * Math.sin(angle * 4 - elapsed * (2.6 + pointerBoost)) +
+            0.35 * Math.cos(angle * 7 + elapsed * 1.9);
+          dummy.position.set(
+            Math.cos(angle) * radius,
+            Math.sin(angle * 2 + elapsed * 1.4) * 0.09,
+            Math.sin(angle) * radius
+          );
+          dummy.rotation.set(0, -angle, Math.sin(angle + elapsed) * 0.25);
+          dummy.scale.set(1, Math.max(0.45, wave), 1);
+          dummy.updateMatrix();
+          waveHalo.setMatrixAt(i, dummy.matrix);
+        }
+        waveHalo.instanceMatrix.needsUpdate = true;
       }
 
       renderer.render(scene, camera);
@@ -440,9 +366,6 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
           else o.material.dispose();
         }
       });
-      grilleBump.dispose();
-      grilleRough.dispose();
-      brushedMap.dispose();
       envTex.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -455,7 +378,7 @@ export function HeroStageAudit3D({ theme, dropProgressRef }: HeroStageAudit3DPro
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none opacity-25 sm:opacity-45 lg:opacity-100 transition-opacity duration-300"
+      className="pointer-events-none absolute inset-0 w-full h-full opacity-20 sm:opacity-35 lg:opacity-85 transition-opacity duration-300"
     />
   );
 }

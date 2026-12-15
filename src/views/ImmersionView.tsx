@@ -70,32 +70,41 @@ export function ImmersionView() {
 
       {/* HERO */}
       <section data-parallax="18" className="iu-card rounded-3xl p-7 sm:p-10 space-y-7">
-        <div className="space-y-4 max-w-3xl">
-          <div className="text-xs font-display font-bold text-[var(--accent-amber)]">
-            Institutional Experiential Learning • New Delhi
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="text-xs font-display font-bold text-[var(--accent-amber)]">
+              Institutional Experiential Learning • New Delhi
+            </div>
+            <h1 className="font-editorial text-4xl sm:text-5xl font-medium leading-tight">
+              Where academic theory meets <span className="italic">real-world</span> execution.
+            </h1>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              InteractUp partners with universities and colleges to deliver customizable, multi-day
+              immersion programmes in New Delhi—combining live market challenges, strategic mind
+              games, and structured behavioural observation.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setProposalOpen(true)}
+                className="px-5 py-3 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
+              >
+                Partner With Us
+              </button>
+              <a
+                href="#investment"
+                className="px-5 py-3 rounded-xl border iu-hairline text-xs font-bold"
+              >
+                Estimate Cohort Investment
+              </a>
+            </div>
           </div>
-          <h1 className="font-editorial text-4xl sm:text-6xl font-medium leading-tight">
-            Where academic theory meets <span className="italic">real-world</span> execution.
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            InteractUp partners with universities and colleges to deliver customizable, multi-day
-            immersion programmes in New Delhi—combining live market challenges, strategic mind
-            games, and structured behavioural observation.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-1">
-            <button
-              type="button"
-              onClick={() => setProposalOpen(true)}
-              className="px-5 py-3 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
-            >
-              Partner With Us
-            </button>
-            <a
-              href="#investment"
-              className="px-5 py-3 rounded-xl border iu-hairline text-xs font-bold"
-            >
-              Estimate Cohort Investment
-            </a>
+          <div className="lg:col-span-5 rounded-2xl overflow-hidden border iu-hairline bg-[#0b0e18] aspect-[16/11]">
+            <img
+              src="/assets/immersion/hero-leadership.jpg"
+              alt="University students collaborating in an experiential leadership workshop"
+              className="w-full h-full object-cover object-[50%_22%]"
+            />
           </div>
         </div>
 
@@ -193,17 +202,27 @@ export function ImmersionView() {
 
       {/* 02 — Workshops & Performance Arenas */}
       <section id="workshops" className="space-y-6">
-        <div className="space-y-2 max-w-3xl">
-          <div className="text-xs font-bold text-[var(--accent-amber)]">
-            02 — Workshops &amp; Performance Arenas
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-2">
+            <div className="text-xs font-bold text-[var(--accent-amber)]">
+              02 — Workshops &amp; Performance Arenas
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-medium">
+              High-Accountability Stages
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Expert-led sessions on Personality Development, Youth Empowerment, Soft Skills, and
+              Personal Effectiveness paired with competitive formats:
+            </p>
           </div>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-medium">
-            High-Accountability Stages
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Expert-led sessions on Personality Development, Youth Empowerment, Soft Skills, and
-            Personal Effectiveness paired with competitive formats:
-          </p>
+          <div className="lg:col-span-5 rounded-2xl overflow-hidden border iu-hairline aspect-[16/10]">
+            <img
+              src="/assets/immersion/workshops-pitch.jpg"
+              alt="Student delivering a persuasive business pitch on stage"
+              loading="lazy"
+              className="w-full h-full object-cover object-[50%_20%]"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -266,34 +285,54 @@ export function ImmersionView() {
 
       {/* 03 — Flagship Field Simulation & 10 Mind Games */}
       <section id="simulations" className="space-y-6">
-        <div className="iu-card rounded-3xl p-6 sm:p-8 space-y-4">
-          <div className="text-xs font-bold text-[var(--accent-amber)]">
-            03 — Flagship Field Simulation
+        <div className="iu-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="text-xs font-bold text-[var(--accent-amber)]">
+              03 — Flagship Field Simulation
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-medium">
+              The Real Delhi Market Challenge
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Teams receive a starting seed amount and are challenged to multiply its value through
+              real-world tasks in a live market environment—applying unit economics, customer
+              discovery, technical problem-solving, and live negotiation.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                'Entrepreneurial Opportunity Spotting',
+                'Quantitative Pricing & Margins',
+                'Live Stakeholder Negotiation',
+                'Resource & Capital Optimisation',
+                'Customer & Market Discovery',
+                'Digital & Pitch Analytics',
+              ].map((sk) => (
+                <span
+                  key={sk}
+                  className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-xs"
+                >
+                  {sk}
+                </span>
+              ))}
+            </div>
           </div>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-medium">
-            The Real Delhi Market Challenge
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)] max-w-3xl">
-            Teams receive a starting seed amount and are challenged to multiply its value through
-            real-world tasks in a live market environment—applying unit economics, customer
-            discovery, technical problem-solving, and live negotiation.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {[
-              'Entrepreneurial Opportunity Spotting',
-              'Quantitative Pricing & Margins',
-              'Live Stakeholder Negotiation',
-              'Resource & Capital Optimisation',
-              'Customer & Market Discovery',
-              'Digital & Pitch Analytics',
-            ].map((sk) => (
-              <span
-                key={sk}
-                className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-xs"
-              >
-                {sk}
-              </span>
-            ))}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl overflow-hidden border iu-hairline aspect-[16/10]">
+              <img
+                src="/assets/immersion/delhi-market-challenge.jpg"
+                alt="Students strategizing outdoors during the Real Delhi Market Challenge"
+                loading="lazy"
+                className="w-full h-full object-cover object-[50%_22%]"
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden border iu-hairline aspect-[16/10]">
+              <img
+                src="/assets/immersion/simulations-mind-games.jpg"
+                alt="Students solving strategic mind games and sealed briefs"
+                loading="lazy"
+                className="w-full h-full object-cover object-[50%_22%]"
+              />
+            </div>
           </div>
         </div>
 
@@ -364,10 +403,22 @@ export function ImmersionView() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {visibleLandmarks.map((l) => (
-            <div key={l.name} className="iu-card rounded-2xl p-5 space-y-1.5">
-              <div className="text-[11px] font-bold text-[var(--accent-amber)]">{l.tag}</div>
-              <h3 className="font-display font-bold text-base">{l.name}</h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{l.desc}</p>
+            <div key={l.name} className="iu-card rounded-2xl overflow-hidden flex flex-col">
+              {l.image && (
+                <div className="h-44 overflow-hidden border-b iu-hairline bg-[#0b0e18]">
+                  <img
+                    src={l.image}
+                    alt={l.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <div className="p-5 space-y-1.5">
+                <div className="text-[11px] font-bold text-[var(--accent-amber)]">{l.tag}</div>
+                <h3 className="font-display font-bold text-base">{l.name}</h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{l.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -381,25 +432,35 @@ export function ImmersionView() {
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div className="iu-card rounded-2xl p-6 space-y-2.5">
-            <div className="text-xs font-bold text-[var(--accent-amber)]">
-              Evenings &amp; Celebration
+          <div className="iu-card rounded-2xl overflow-hidden">
+            <div className="aspect-[16/10] overflow-hidden border-b iu-hairline">
+              <img
+                src="/assets/immersion/evenings-finale.jpg"
+                alt="University students at an acoustic live music evening and awards celebration"
+                loading="lazy"
+                className="w-full h-full object-cover object-[50%_22%]"
+              />
             </div>
-            <h3 className="font-display font-bold text-lg">Live Music, Jam &amp; Grand Finale</h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
-              <li>
-                <strong className="text-[var(--text-primary)]">Live Singer &amp; Jamming:</strong>{' '}
-                Invited artist performance followed by an interactive student sing-along.
-              </li>
-              <li>
-                <strong className="text-[var(--text-primary)]">Open-Stage Showcase:</strong>{' '}
-                Informal platform for student expression and cross-team bonding.
-              </li>
-              <li>
-                <strong className="text-[var(--text-primary)]">Grand Finale &amp; Awards:</strong>{' '}
-                Recognition of standout performers and InteractUp Credit honours.
-              </li>
-            </ul>
+            <div className="p-6 space-y-2.5">
+              <div className="text-xs font-bold text-[var(--accent-amber)]">
+                Evenings &amp; Celebration
+              </div>
+              <h3 className="font-display font-bold text-lg">Live Music, Jam &amp; Grand Finale</h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+                <li>
+                  <strong className="text-[var(--text-primary)]">Live Singer &amp; Jamming:</strong>{' '}
+                  Invited artist performance followed by an interactive student sing-along.
+                </li>
+                <li>
+                  <strong className="text-[var(--text-primary)]">Open-Stage Showcase:</strong>{' '}
+                  Informal platform for student expression and cross-team bonding.
+                </li>
+                <li>
+                  <strong className="text-[var(--text-primary)]">Grand Finale &amp; Awards:</strong>{' '}
+                  Recognition of standout performers and InteractUp Credit honours.
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="iu-card rounded-2xl p-6 space-y-2.5">

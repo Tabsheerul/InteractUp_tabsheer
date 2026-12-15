@@ -2,7 +2,7 @@ import { lazy, Suspense, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
 import { useScrollParallax } from '../lib/useScrollParallax';
-import { STREAK_TIERS } from '../data/interactupData';
+import { STREAK_TIERS, EXTERNAL_LINKS } from '../data/interactupData';
 
 const TrophyForge3D = lazy(() =>
   import('../components/three/TrophyForge3D').then((m) => ({ default: m.TrophyForge3D }))
@@ -70,16 +70,23 @@ export function StreakArenaView() {
 
   return (
     <div ref={rootRef} className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16 space-y-10">
-      <div data-parallax="-14" className="space-y-2">
-        <div className="text-xs font-display font-bold tracking-wider text-[var(--accent-amber)]">
-          STREAK REWARDS LADDER
+      <div data-parallax="-14" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-2">
+          <div className="text-xs font-display font-bold tracking-wider text-[var(--accent-amber)]">
+            STREAK REWARDS LADDER
+          </div>
+          <h1 className="font-display text-3xl sm:text-5xl font-black">CERTIFICATE STREAK SYSTEM</h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl">
+            Consistent winning requires extreme discipline. Win soft-skill competitions, fluency
+            debates, and active showcases to move up the ladder and claim secure, verified achievement
+            certificates.
+          </p>
         </div>
-        <h1 className="font-display text-3xl sm:text-5xl font-black">CERTIFICATE STREAK SYSTEM</h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl">
-          Consistent winning requires extreme discipline. Win soft-skill competitions, fluency
-          debates, and active showcases to move up the ladder and claim secure, verified achievement
-          certificates.
-        </p>
+        <img
+          src={EXTERNAL_LINKS.badge}
+          alt="InteractUp Gold Badge"
+          className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0"
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">

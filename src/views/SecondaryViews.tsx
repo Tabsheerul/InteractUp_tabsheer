@@ -61,30 +61,55 @@ export function GalleryView() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {visible.map((clip) => (
           <div
             key={clip.id}
-            className="iu-card iu-card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4"
+            className="iu-card iu-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
           >
-            <div className="space-y-2">
-              <div className="text-[11px] font-bold text-[var(--accent-violet)]">
-                {clip.category}
+            <div>
+              {clip.imageSrc ? (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setActiveClip(clip)}
+                  onKeyDown={(e) => e.key === 'Enter' && setActiveClip(clip)}
+                  className="h-48 overflow-hidden bg-[#0b0e18] cursor-pointer"
+                >
+                  <img
+                    src={clip.imageSrc}
+                    alt={clip.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              ) : (
+                <div className="h-48 bg-gradient-to-br from-[#4338ca] via-[#6d28d9] to-[#0b0e18] flex flex-col items-center justify-center p-4 text-center text-white gap-2">
+                  <span className="text-3xl">🎬</span>
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-violet-200">
+                    Video Simulation Reel
+                  </span>
+                </div>
+              )}
+              <div className="p-5 space-y-2">
+                <div className="text-[11px] font-bold text-[var(--accent-violet)]">
+                  {clip.category}
+                </div>
+                <h2 className="font-display font-bold text-lg">{clip.title}</h2>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {clip.description}
+                </p>
               </div>
-              <h2 className="font-display font-bold text-lg">{clip.title}</h2>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                {clip.description}
-              </p>
             </div>
-            {clip.isReel && (
+            <div className="px-5 pb-5">
               <button
                 type="button"
                 onClick={() => setActiveClip(clip)}
                 className="w-fit px-3.5 py-2 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
               >
-                🎬 Click to Play Reel ▶
+                {clip.isReel ? '🎬 Click to Play Reel ▶' : '🔍 View Highlight'}
               </button>
-            )}
+            </div>
           </div>
         ))}
       </div>
@@ -94,11 +119,11 @@ export function GalleryView() {
           role="dialog"
           aria-modal="true"
           aria-label={activeClip.title}
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveClip(null)}
         >
           <div
-            className="w-full max-w-lg iu-card rounded-2xl p-6 space-y-4"
+            className="w-full max-w-2xl iu-card rounded-2xl p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -112,6 +137,21 @@ export function GalleryView() {
                 ×
               </button>
             </div>
+            {activeClip.videoSrc ? (
+              <video
+                src={activeClip.videoSrc}
+                controls
+                playsInline
+                autoPlay
+                className="w-full max-h-[420px] rounded-xl bg-black"
+              />
+            ) : activeClip.imageSrc ? (
+              <img
+                src={activeClip.imageSrc}
+                alt={activeClip.title}
+                className="w-full max-h-[420px] rounded-xl object-contain bg-[#0b0e18]"
+              />
+            ) : null}
             <p className="text-sm text-[var(--text-secondary)]">{activeClip.description}</p>
             <a
               href={EXTERNAL_LINKS.instagram}
@@ -336,18 +376,25 @@ interface ImpactReportViewProps {
 export function ImpactReportView({ onOpenCollaborate }: ImpactReportViewProps) {
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16 space-y-12">
-      <div className="space-y-3 max-w-4xl">
-        <span className="inline-block px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-xs font-bold text-[var(--accent-violet)]">
-          Global Movement - 6,000+ Voices
-        </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-black leading-tight">
-          WHERE NERVOUS TALKERS BECOME NATIONAL LEADERS.
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          InteractUp was born with a singular mission: to eradicate stage anxiety, dismantle
-          transactional networking, and build a peer-led sanctuary where college students, young
-          MBAs, and aspiring professionals discover the power of their voice.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-3 max-w-4xl">
+          <span className="inline-block px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-xs font-bold text-[var(--accent-violet)]">
+            Global Movement - 6,000+ Voices
+          </span>
+          <h1 className="font-display text-3xl sm:text-5xl font-black leading-tight">
+            WHERE NERVOUS TALKERS BECOME NATIONAL LEADERS.
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            InteractUp was born with a singular mission: to eradicate stage anxiety, dismantle
+            transactional networking, and build a peer-led sanctuary where college students, young
+            MBAs, and aspiring professionals discover the power of their voice.
+          </p>
+        </div>
+        <img
+          src={EXTERNAL_LINKS.badge}
+          alt="InteractUp Official Gold Badge"
+          className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0"
+        />
       </div>
 
       {/* 01 / Verifiable Scale */}

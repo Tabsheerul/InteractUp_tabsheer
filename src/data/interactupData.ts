@@ -90,6 +90,7 @@ export const NAV_ROUTES: NavRoute[] = [
 
 export const EXTERNAL_LINKS = {
   logo: '/assets/images/logo.png',
+  badge: '/assets/images/badge.png',
   whatsappGroup: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
   whatsappDirect: 'https://wa.me/918383848516',
   linkedinCompany: 'https://www.linkedin.com/company/interactup/',
@@ -110,14 +111,22 @@ export const HERO_ROTATING_SLIDES = [
   {
     title: 'Do you want to make friends? 🤍',
     subtitle: 'Connect with genuine, supportive student builders in curated wellness circles.',
-  },
-  {
-    title: 'Ready to eliminate stage fear? 🔥',
-    subtitle: 'Join our weekend active debates, impromptu games, and certified showcases.',
+    image: '/assets/images/hologram_friends.png',
   },
   {
     title: 'Want to improve public speaking? 🗣',
     subtitle: "Crush stage anxiety and speaking fear in Mrs. Shweta Shukla's small-group fluency sessions.",
+    image: '/assets/images/hologram_speaking.png',
+  },
+  {
+    title: 'Ready to eliminate stage fear? 🔥',
+    subtitle: 'Join our weekend active debates, impromptu games, and certified showcases.',
+    image: '/assets/images/hologram_stage.png',
+  },
+  {
+    title: 'Looking for organic networking? 🤝',
+    subtitle: 'Exchange referrals, operations skills, and build zero-ego career alliances.',
+    image: '/assets/images/hologram_networking.png',
   },
 ];
 
@@ -311,6 +320,8 @@ export interface InitiativeItem {
   title: string;
   description: string;
   category: Exclude<InitiativeCategory, 'all'>;
+  image: string;
+  applyUrl?: string;
 }
 
 export const INITIATIVES: InitiativeItem[] = [
@@ -321,6 +332,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.',
     category: 'soft',
+    image: '/assets/initiatives/core-community.jpg',
+    applyUrl: EXTERNAL_LINKS.whatsappGroup,
   },
   {
     id: 'professionals',
@@ -329,6 +342,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.',
     category: 'hard',
+    image: '/assets/initiatives/professionals.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.professionalsCity,
   },
   {
     id: 'fluency',
@@ -337,6 +352,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free.',
     category: 'soft',
+    image: '/assets/initiatives/fluency.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.fluencyCoaching,
   },
   {
     id: 'mind-nutrients',
@@ -345,6 +362,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Invite-only peer sessions teaching hard skills including financial valuations, latest AI updates, AI tools, and practical business strategy.',
     category: 'hard',
+    image: '/assets/initiatives/mind-nutrients.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.mindNutrients,
   },
   {
     id: 'live-projects',
@@ -353,6 +372,7 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations.',
     category: 'startups',
+    image: '/assets/initiatives/live-projects.jpg',
   },
   {
     id: 'inspire-talk',
@@ -361,6 +381,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.',
     category: 'soft',
+    image: '/assets/initiatives/inspire-talk.jpg',
+    applyUrl: EXTERNAL_LINKS.whatsappGroup,
   },
   {
     id: 'theatre',
@@ -369,6 +391,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.',
     category: 'soft',
+    image: '/assets/initiatives/theatre-group.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.weirdoTheatre,
   },
   {
     id: 'linkedin-branding',
@@ -377,6 +401,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.',
     category: 'hard',
+    image: '/assets/initiatives/linkedin-branding.jpg',
+    applyUrl: EXTERNAL_LINKS.linkedinBrandingPortal,
   },
   {
     id: 'blueprint',
@@ -385,6 +411,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.',
     category: 'startups',
+    image: '/assets/initiatives/blueprint-syndicate.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.blueprintStartup,
   },
   {
     id: 'startup-group',
@@ -393,6 +421,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Founder ecosystem connecting early-stage startups with funding expos, venture capital pathways, pitch arenas, and business exposure.',
     category: 'startups',
+    image: '/assets/initiatives/startup-group.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.blueprintStartup,
   },
   {
     id: 'connect-circle',
@@ -401,6 +431,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.',
     category: 'wellness',
+    image: '/assets/initiatives/connect-circle.jpg',
+    applyUrl: EXTERNAL_LINKS.forms.connectCircle,
   },
   {
     id: 'social',
@@ -409,6 +441,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Grassroots social welfare drives across schools and local communities delivering education support and civic impact.',
     category: 'wellness',
+    image: '/assets/initiatives/interactup-social.jpg',
+    applyUrl: EXTERNAL_LINKS.whatsappDirect,
   },
   {
     id: 'international',
@@ -417,6 +451,8 @@ export const INITIATIVES: InitiativeItem[] = [
     description:
       'Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges.',
     category: 'wellness',
+    image: '/assets/initiatives/interactup-international.jpg',
+    applyUrl: EXTERNAL_LINKS.whatsappGroup,
   },
 ];
 
@@ -614,20 +650,26 @@ export interface CommitteeMember {
   name: string;
   role: string;
   tagline: string;
+  image: string;
 }
 
 export const COMMITTEE_MEMBERS: CommitteeMember[] = [
-  { name: 'Megha', role: 'President', tagline: 'Energetic | People-oriented | Cultivated mind' },
-  { name: 'Farahan', role: 'Core Member', tagline: 'Curious Initiator | Vocal Visionary' },
-  { name: 'Nishita', role: 'Core Member', tagline: 'Driven Dreamer | Articulate Organizer' },
-  { name: 'Indhuja', role: 'Core Member', tagline: 'Dynamic Explorer | Tech Catalyst' },
-  { name: 'Deven', role: 'Core Member', tagline: 'Resourceful Strategist | Inspiring Collaborator' },
-  { name: 'Sai', role: 'Core Member', tagline: 'Meticulous Planner | Operational Anchor' },
-  { name: 'Ananya', role: 'Core Member', tagline: 'Eloquent Communicator | Community Builder' },
-  { name: 'Somyaditya', role: 'Core Member', tagline: 'Proactive Networker | Growth Catalyst' },
-  { name: 'Vedika', role: 'Core Member', tagline: 'Empathetic Mentor | Creative Thinker' },
-  { name: 'Shreenithi Shanmuganathan', role: 'Core Member', tagline: 'New Energy' },
-  { name: 'Kritika', role: "Founder's Office", tagline: 'Smart and Responsible' },
+  { name: 'Megha', role: 'President', tagline: 'Energetic | People-oriented | Cultivated mind', image: '/assets/images/committee/megha.png' },
+  { name: 'Nayna', role: 'General Secretary', tagline: 'Stoic | Levelheaded optimistic voice | Resolute leader', image: '/assets/images/committee/nayna.png' },
+  { name: 'Farahan', role: 'Core Member', tagline: 'Curious Initiator | Vocal Visionary', image: '/assets/images/committee/farahan.png' },
+  { name: 'Nishita', role: 'Core Member', tagline: 'Driven Dreamer | Articulate Organizer', image: '/assets/images/committee/nishita.png' },
+  { name: 'Indhuja', role: 'Core Member', tagline: 'Dynamic Explorer | Tech Catalyst', image: '/assets/images/committee/indhuja.png' },
+  { name: 'Deven', role: 'Core Member', tagline: 'Resourceful Strategist | Inspiring Collaborator', image: '/assets/images/committee/deven.png' },
+  { name: 'Sai', role: 'Core Member', tagline: 'Meticulous Planner | Operational Anchor', image: '/assets/images/committee/sai.png' },
+  { name: 'Ananya', role: 'Core Member', tagline: 'Eloquent Communicator | Community Builder', image: '/assets/images/committee/ananya.png' },
+  { name: 'Somyaditya', role: 'Core Member', tagline: 'Proactive Networker | Growth Catalyst', image: '/assets/images/committee/somyaditya.png' },
+  { name: 'Vedika', role: 'Core Member', tagline: 'Empathetic Mentor | Creative Thinker', image: '/assets/images/committee/vedika.png' },
+  { name: 'Ankur', role: 'Core Member', tagline: 'Dedicated Student Leader | Empowering Peers', image: '/assets/images/logo.png' },
+  { name: 'Tauheed', role: 'Core Member', tagline: 'Active Contributor | Youth Engagement Catalyst', image: '/assets/images/logo.png' },
+  { name: 'Dhruv', role: 'Core Member', tagline: 'Strategic Thinker | Initiative Driver', image: '/assets/images/logo.png' },
+  { name: 'Shreenithi Shanmuganathan', role: 'Core Member', tagline: 'New Energy', image: '/assets/images/committee/1796904852571.jpeg' },
+  { name: 'Kritika', role: "Founder's Office", tagline: 'Smart and Responsible', image: '/assets/images/committee/1796907176872.jpeg' },
+  { name: 'Nikhil', role: 'Core Member', tagline: 'Energetic | People-oriented | Cultivated mind', image: '/assets/images/committee/nikhil.png' },
 ];
 
 export const COMMITTEE_PRIVILEGES = [
@@ -694,79 +736,165 @@ export interface GalleryClip {
   category: 'Leader Talks' | 'Debates & Battles' | 'Reels & Clips' | 'Workshops & Meetups';
   description: string;
   isReel?: boolean;
+  imageSrc?: string;
+  videoSrc?: string;
 }
 
 export const GALLERY_CLIPS: GalleryClip[] = [
   {
-    id: 'samay-raina',
+    id: 'mock_press_samay',
     title: 'Mock Press: Samay Raina Simulation',
     category: 'Reels & Clips',
     description:
       'A highly entertaining mock press session demonstrating confident humor, body language, and spontaneous speech skills.',
     isReel: true,
+    videoSrc: 'https://interactup.in/assets/gallery/mock_press_samay.mp4',
   },
   {
-    id: 'rahul-gandhi',
+    id: 'mock_press_rahul',
     title: 'Mock Press: Rahul Gandhi Simulation',
     category: 'Reels & Clips',
     description:
       'An incredible mock press event where student builders roleplay press conferences under extreme cross-examination.',
     isReel: true,
+    videoSrc: 'https://interactup.in/assets/gallery/mock_press_rahul.mp4',
   },
   {
-    id: 'agam-agarwal',
+    id: 'jam_reel_1',
+    title: 'Reel: JAM 2.0 Speaking Clash',
+    category: 'Reels & Clips',
+    description:
+      'High-energy visual recap of student builders crushing stage anxiety in 60-second impromptu games.',
+    isReel: true,
+    videoSrc: 'https://interactup.in/assets/gallery/jam_reel_1.mp4',
+  },
+  {
+    id: 'jam_reel_2',
+    title: 'Reel 2: JAM 2.0 Speaking Clash',
+    category: 'Reels & Clips',
+    description:
+      'Fast-paced Just A Minute (JAM) rounds showcasing rapid upskilling and stage presence.',
+    isReel: true,
+    videoSrc: 'https://interactup.in/assets/gallery/jam_reel_2.mp4',
+  },
+  {
+    id: 'inspire_agam',
     title: 'Inspire Talk: Agam Agarwal',
     category: 'Leader Talks',
     description:
       'Tech Lead Agam Agarwal shares keys to scaling operations and cracking software mastermind frameworks.',
+    imageSrc: '/assets/gallery/inspire_agam.png',
   },
   {
-    id: 'rajeev-tiwari',
+    id: 'inspire_rajeev',
     title: 'Inspire Talk: Rajeev Tiwari',
     category: 'Leader Talks',
     description:
       'VP-level strategic insights on leading teams, driving execution, and launching soft-skill growth hubs.',
+    imageSrc: '/assets/gallery/inspire_rajeev.png',
   },
   {
-    id: 'intense-battle',
+    id: 'cfa_talk',
+    title: 'Leader Talk: CA & CFA Elite',
+    category: 'Leader Talks',
+    description:
+      'An open masterclass exploring operational rigor and structured corporate problem-solving, welcoming learners across every stream.',
+    imageSrc: '/assets/gallery/cfa_talk.png',
+  },
+  {
+    id: 'volvo_talk',
+    title: 'Leader Talk: HR Lead, Volvo India',
+    category: 'Leader Talks',
+    description:
+      'Deep dive into recruitment psychology, resume casing reviews, and building corporate communication value.',
+    imageSrc: '/assets/gallery/volvo_talk.png',
+  },
+  {
+    id: 'paytm_talk',
+    title: 'Leader Talk: VP, Paytm',
+    category: 'Leader Talks',
+    description:
+      'Tech operations, scaling customer products, and starting up as early-stage Gen-Z builders.',
+    imageSrc: '/assets/gallery/paytm_talk.png',
+  },
+  {
+    id: 'darpan_talk',
+    title: 'Leader Talk: Darpan Vashishtha',
+    category: 'Leader Talks',
+    description:
+      'Corporate career blueprints, imposter syndrome elimination, and structured personal branding strategies.',
+    imageSrc: '/assets/gallery/darpan_talk.png',
+  },
+  {
+    id: 'bain_talk',
+    title: 'Leader Talk: VP, Bain & Company',
+    category: 'Leader Talks',
+    description:
+      'Case interview frameworks, casing essentials, and operations mastery from a top-tier consulting leader.',
+    imageSrc: '/assets/gallery/bain_talk.png',
+  },
+  {
+    id: 'speaking_battle_intense',
     title: 'Intense Speaking Battle',
     category: 'Debates & Battles',
     description:
       'A high-energy impromptu debating tournament designed to help students eliminate speaking anxiety.',
+    imageSrc: '/assets/gallery/speaking_battle_intense.png',
   },
   {
-    id: 'weekly-battle',
+    id: 'speaking_battle',
     title: 'Weekly Speaking Battle',
     category: 'Debates & Battles',
     description:
       "Weekend active showcases where builders practice impromptu debates under Mrs. Shweta Shukla's coaching.",
+    imageSrc: '/assets/gallery/speaking_battle.png',
   },
   {
-    id: 'hustle-market',
+    id: 'orators_arena',
+    title: "The Orator's Arena Tournament",
+    category: 'Debates & Battles',
+    description:
+      'Public speaking battles structured with dynamic topics and peer-evaluated scoring feedback.',
+    imageSrc: '/assets/gallery/orators_arena.png',
+  },
+  {
+    id: 'turncoat',
+    title: 'Turncoat Debate Challenge',
+    category: 'Debates & Battles',
+    description:
+      'Impromptu turncoat round practice to boost mental agility and conquer stage fear in 3 days.',
+    imageSrc: '/assets/gallery/turncoat.png',
+  },
+  {
+    id: 'hustle_market',
     title: 'Hustle & Market Masterclass',
     category: 'Workshops & Meetups',
     description:
       'Interactive marketing strategies, brand cases, and collaborative startup ideation check sheets.',
+    imageSrc: '/assets/gallery/hustle_market.png',
   },
   {
-    id: 'cv-review',
+    id: 'cv_review',
     title: 'CV Review & Mock Interviews',
     category: 'Workshops & Meetups',
     description: 'One-on-one resume feedback directories and casing nutrients to unlock top-tier jobs.',
+    imageSrc: '/assets/gallery/cv_review.png',
   },
   {
-    id: 'blr-meetup',
+    id: 'meetup_bangalore',
     title: 'Professional Meetup Bangalore',
     category: 'Workshops & Meetups',
     description:
       'Offline city networking mixer bringing students and professionals from every academic and career stream together in Bangalore.',
+    imageSrc: '/assets/gallery/meetup_bangalore.png',
   },
   {
-    id: 'satya-mehta',
+    id: 'startup_scaleup',
     title: 'StartUp to ScaleUp: Satya Mehta',
     category: 'Workshops & Meetups',
     description:
       'Founding operations checklists, minimum viable products, and pitch frameworks for early-stage builders.',
+    imageSrc: '/assets/gallery/startup_scaleup.png',
   },
 ];
 
@@ -882,11 +1010,11 @@ export const IMMERSION_SIMULATIONS: ImmersionSimulation[] = [
 ];
 
 export const DELHI_LANDMARKS = [
-  { tag: 'National Landmark', name: 'India Gate', desc: 'Iconic civic monument along Kartavya Path offering historical context and evening reflection.' },
-  { tag: 'UNESCO World Heritage', name: 'Qutub Minar', desc: "12th-century sandstone tower and archaeological complex showcasing Delhi's architectural evolution." },
-  { tag: 'UNESCO World Heritage', name: "Humayun's Tomb", desc: 'Celebrated Mughal garden-tomb architecture providing rich historical and design perspective.' },
-  { tag: 'Architectural Icon', name: 'Lotus Temple', desc: 'Expressionist white marble landmark surrounded by reflecting pools and quiet landscaped grounds.' },
-  { tag: 'UNESCO World Heritage', name: 'Red Fort (Lal Qila)', desc: "Historic Mughal citadel and national symbol of India's heritage (subject to itinerary timing)." },
+  { tag: 'National Landmark', name: 'India Gate', desc: 'Iconic civic monument along Kartavya Path offering historical context and evening reflection.', image: '/assets/immersion/landmark-india-gate.jpg' },
+  { tag: 'UNESCO World Heritage', name: 'Qutub Minar', desc: "12th-century sandstone tower and archaeological complex showcasing Delhi's architectural evolution.", image: '/assets/immersion/landmark-qutub-minar.jpg' },
+  { tag: 'UNESCO World Heritage', name: "Humayun's Tomb", desc: 'Celebrated Mughal garden-tomb architecture providing rich historical and design perspective.', image: '/assets/immersion/landmark-humayuns-tomb.jpg' },
+  { tag: 'Architectural Icon', name: 'Lotus Temple', desc: 'Expressionist white marble landmark surrounded by reflecting pools and quiet landscaped grounds.', image: '/assets/immersion/landmark-lotus-temple.jpg' },
+  { tag: 'UNESCO World Heritage', name: 'Red Fort (Lal Qila)', desc: "Historic Mughal citadel and national symbol of India's heritage (subject to itinerary timing).", image: '/assets/immersion/landmark-red-fort.jpg' },
   { tag: 'Commercial Hub', name: 'Connaught Place', desc: 'Premier business, retail, and architectural centre in the heart of New Delhi.' },
   { tag: 'Street Market', name: 'Janpath Market', desc: 'Vibrant street-market environment ideal for real-world negotiation and observation.' },
   { tag: 'Intellectual Hub', name: 'Pradhanmantri Sangrahalaya', desc: 'Interactive national museum chronicling modern Indian governance and leadership.' },

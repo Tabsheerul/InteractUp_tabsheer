@@ -151,8 +151,19 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
             </Suspense>
           </div>
           <div className="lg:col-span-5 iu-card rounded-3xl p-6 space-y-4">
-            <span className="text-xs font-bold text-[var(--accent-violet)]">{selected.role}</span>
-            <h2 className="font-display text-3xl font-black">{selected.name}</h2>
+            <div className="flex items-center gap-4">
+              <img
+                src={selected.image}
+                alt={selected.name}
+                className="w-16 h-16 rounded-2xl object-cover object-top border iu-hairline bg-white shrink-0"
+              />
+              <div>
+                <span className="text-xs font-bold text-[var(--accent-violet)]">
+                  {selected.role}
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-black">{selected.name}</h2>
+              </div>
+            </div>
             <p className="text-sm text-[var(--text-secondary)]">{selected.tagline}</p>
             <div className="flex flex-wrap gap-1.5 pt-2">
               {COMMITTEE_MEMBERS.map((m, i) => (
@@ -175,10 +186,18 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {COMMITTEE_MEMBERS.map((m) => (
-            <div key={m.name} className="iu-card rounded-2xl p-5 space-y-1.5">
-              <div className="text-xs font-bold text-[var(--accent-violet)]">{m.role}</div>
-              <h3 className="font-display text-xl font-extrabold">{m.name}</h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{m.tagline}</p>
+            <div key={m.name} className="iu-card rounded-2xl p-5 flex items-start gap-4">
+              <img
+                src={m.image}
+                alt={m.name}
+                loading="lazy"
+                className="w-16 h-16 rounded-2xl object-cover object-top border iu-hairline bg-white shrink-0"
+              />
+              <div className="min-w-0 space-y-1">
+                <div className="text-xs font-bold text-[var(--accent-violet)]">{m.role}</div>
+                <h3 className="font-display text-lg font-extrabold truncate">{m.name}</h3>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{m.tagline}</p>
+              </div>
             </div>
           ))}
         </div>
