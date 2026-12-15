@@ -789,18 +789,18 @@ export function HomeView({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {WORK_PROMISE_CARDS.map((card, idx) => (
             <div
               key={card.badge}
               data-parallax={24 + idx * 24}
-              className="iu-card rounded-3xl p-8 space-y-4"
+              className="iu-card rounded-3xl p-6 sm:p-7 space-y-4"
             >
-              <div className="flex items-center justify-between font-mono-tech text-xs">
-                <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-violet)] font-semibold">
+              <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px]">
+                <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-violet)] font-semibold whitespace-nowrap">
                   {card.badge}
                 </span>
-                <span className="text-[var(--text-muted)]">0{idx + 1}</span>
+                <span className="text-[var(--text-muted)] shrink-0 tabular-nums">0{idx + 1}</span>
               </div>
               <h3 className="font-display text-xl font-extrabold">{card.title}</h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
