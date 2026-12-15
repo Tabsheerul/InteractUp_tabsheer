@@ -31,7 +31,7 @@ export function StageFooter({ onNavigate }: StageFooterProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
-    <footer ref={footerRef} className="relative mt-20 overflow-hidden bg-[#0b0e18] text-[#f8fafc] border-t border-white/10">
+    <footer ref={footerRef} className="relative mt-20 overflow-hidden bg-[#0b0e18] text-[#f8fafc]">
       {/* Upper Staircase Silhouette (Rising steps from both sides toward center peak) */}
       <div
         aria-hidden="true"
