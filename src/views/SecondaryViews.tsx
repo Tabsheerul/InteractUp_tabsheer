@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Clapperboard, Lightbulb, Play, Search } from 'lucide-react';
 import {
   EXTERNAL_LINKS,
   GALLERY_CLIPS,
@@ -85,7 +86,9 @@ export function GalleryView() {
                 </div>
               ) : (
                 <div className="h-48 bg-gradient-to-br from-[#4338ca] via-[#6d28d9] to-[#0b0e18] flex flex-col items-center justify-center p-4 text-center text-white gap-2">
-                  <span className="text-3xl">🎬</span>
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+                    <Clapperboard className="w-6 h-6 text-violet-200" aria-hidden="true" />
+                  </div>
                   <span className="font-mono-tech text-[11px] uppercase tracking-wider text-violet-200">
                     Video Simulation Reel
                   </span>
@@ -105,9 +108,19 @@ export function GalleryView() {
               <button
                 type="button"
                 onClick={() => setActiveClip(clip)}
-                className="w-fit px-3.5 py-2 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
+                className="w-fit inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
               >
-                {clip.isReel ? '🎬 Click to Play Reel ▶' : '🔍 View Highlight'}
+                {clip.isReel ? (
+                  <>
+                    <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
+                    <span>Click to Play Reel</span>
+                  </>
+                ) : (
+                  <>
+                    <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>View Highlight</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -336,10 +349,19 @@ export function MindNutrientsView() {
             policy &amp; law, healthcare/tech systems, strategy, valuation) to study independently
             and then teach in 10 minutes.
           </p>
-          <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
-            <li>💡 Refines rapid thought structuring under strict timers.</li>
-            <li>💡 Accelerates upskilling by teaching others what you learn.</li>
-            <li>💡 Builds lasting, zero-jealousy professional networks.</li>
+          <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
+            <li className="flex items-start gap-2.5">
+              <Lightbulb className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Refines rapid thought structuring under strict timers.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Lightbulb className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Accelerates upskilling by teaching others what you learn.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Lightbulb className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Builds lasting, zero-jealousy professional networks.</span>
+            </li>
           </ul>
         </div>
 
@@ -488,7 +510,7 @@ export function ImpactReportView({ onOpenCollaborate }: ImpactReportViewProps) {
           </a>
           <button
             type="button"
-            onClick={() => onOpenCollaborate('🏛️ College Collaboration / Campus Chapter')}
+            onClick={() => onOpenCollaborate('College Collaboration / Campus Chapter')}
             className="px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
           >
             Partner / Start a Chapter

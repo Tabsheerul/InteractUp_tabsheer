@@ -1,7 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import SplitType from 'split-type';
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Shuffle, Timer, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, ChevronDown, ChevronLeft, ChevronRight, Landmark, Mic, Shuffle, Timer, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  CompetitionStatusBadge,
+  IndiaTricolorMark,
+  VectorIcon,
+  type IconToken,
+} from '../components/chrome/VectorIcons';
 import { gsap } from '../lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { useScrollParallax } from '../lib/useScrollParallax';
@@ -79,7 +85,10 @@ function HeroPromptSlider() {
         </div>
       </div>
       <div className="space-y-1">
-        <div className="font-display font-bold text-sm sm:text-base">{heroSlide.title}</div>
+        <div className="font-display font-bold text-sm sm:text-base flex items-center gap-2">
+          <VectorIcon name={heroSlide.icon} className="w-4 h-4 text-[var(--accent-violet)] shrink-0" />
+          <span>{heroSlide.title}</span>
+        </div>
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
           {heroSlide.subtitle}
         </p>
@@ -104,7 +113,7 @@ function FeaturedEventCard() {
     <div className="iu-card rounded-3xl p-7 sm:p-10 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <span className="inline-block px-3 py-1 rounded-full border iu-hairline text-[11px] font-mono-tech text-[var(--accent-green)]">
-          {featuredEvent.status}
+          <CompetitionStatusBadge status={featuredEvent.status} isHot={featuredEvent.isHot} />
         </span>
         <div className="flex items-center gap-1.5">
           {COMPETITIONS.map((c, idx) => (
@@ -139,10 +148,16 @@ function FeaturedEventCard() {
   );
 }
 
-const GENZ_PROMPT_DECKS = [
+const GENZ_PROMPT_DECKS: {
+  id: string;
+  label: string;
+  icon: IconToken;
+  prompts: string[];
+}[] = [
   {
     id: 'hottake',
-    label: '🔥 Hot Take Debate',
+    label: 'Hot Take Debate',
+    icon: 'flame',
     prompts: [
       'Should AI coding & writing tools be allowed in college exams—or do they dull original thinking?',
       'Are campus grades losing weight compared to building real public projects in college?',
@@ -152,7 +167,8 @@ const GENZ_PROMPT_DECKS = [
   },
   {
     id: 'pitch',
-    label: '🚀 30s Startup Pitch',
+    label: '30s Startup Pitch',
+    icon: 'rocket',
     prompts: [
       'Pitch a late-night campus peer tutoring app to an impatient seed investor in 30 seconds.',
       'Your micro-brand got 10k reels views but zero sales—pitch your turnaround plan right now.',
@@ -162,7 +178,8 @@ const GENZ_PROMPT_DECKS = [
   },
   {
     id: 'curveball',
-    label: '💼 Panel Curveball',
+    label: 'Panel Curveball',
+    icon: 'briefcase',
     prompts: [
       'An interviewer interrupts you mid-answer: "Everyone says that. Give me your real story." Go.',
       'Defend your biggest failure from last semester as your best leadership lesson.',
@@ -172,7 +189,8 @@ const GENZ_PROMPT_DECKS = [
   },
   {
     id: 'openmic',
-    label: '🎙️ Campus Open Mic',
+    label: 'Campus Open Mic',
+    icon: 'mic',
     prompts: [
       'The moment I walked onto a stage scared—and what happened right after I spoke.',
       'One city or campus memory that completely rewired how you talk to strangers.',
@@ -308,13 +326,14 @@ function GenZStageLounge({ onOpenBooth }: { onOpenBooth: () => void }) {
                     setTimerActive(false);
                     setSeconds(30);
                   }}
-                  className={`px-3.5 py-2 rounded-full text-xs font-display font-bold border cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-display font-bold border cursor-pointer transition-colors ${
                     deckIdx === idx
                       ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
                       : 'iu-hairline text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  {d.label}
+                  <VectorIcon name={d.icon} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{d.label}</span>
                 </button>
               ))}
             </div>
@@ -689,7 +708,10 @@ export function HomeView({
                   onClick={() => onNavigate('booth')}
                   className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
                 >
-                  <div className="font-display font-bold text-[11px]">🎙️ For Students</div>
+                  <div className="font-display font-bold text-[11px] inline-flex items-center gap-1.5">
+                    <Mic className="w-3.5 h-3.5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+                    <span>For Students</span>
+                  </div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
                     Free Clubs &amp; Debates
                   </div>
@@ -699,14 +721,26 @@ export function HomeView({
                   onClick={() => onNavigate('immersion')}
                   className="text-left cursor-pointer hover:text-[var(--accent-violet)] transition-colors"
                 >
-                  <div className="font-display font-bold text-[11px]">🏛️ For Colleges</div>
+                  <div className="font-display font-bold text-[11px] inline-flex items-center gap-1.5">
+                    <Landmark className="w-3.5 h-3.5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+                    <span>For Colleges</span>
+                  </div>
                   <div className="text-[11px] text-[var(--text-secondary)]">Campus Chapters</div>
                 </button>
                 <a
                   href="#home-live-projects-section"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('home-live-projects-section')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="text-left block hover:text-[var(--accent-violet)] transition-colors"
                 >
-                  <div className="font-display font-bold text-[11px]">💼 Live Projects</div>
+                  <div className="font-display font-bold text-[11px] inline-flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+                    <span>Live Projects</span>
+                  </div>
                   <div className="text-[11px] text-[var(--text-secondary)]">Pan-India Execution</div>
                 </a>
               </div>
@@ -872,9 +906,10 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onNavigate('impact')}
-                className="px-5 py-3 rounded-full border iu-hairline text-xs font-display font-bold hover:border-[var(--border-strong)]"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border iu-hairline text-xs font-display font-bold hover:border-[var(--border-strong)]"
               >
-                🌟 Our Impact
+                <Award className="w-3.5 h-3.5 text-[var(--accent-amber)] shrink-0" aria-hidden="true" />
+                <span>Our Impact</span>
               </button>
               <button
                 type="button"
@@ -908,11 +943,13 @@ export function HomeView({
           <div data-parallax="-20" className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <div className="flex flex-wrap gap-2 text-[11px] font-mono-tech">
-                <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-green)]">
-                  💼 LIVE PROJECTS &amp; REAL-WORLD EXECUTION
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-green)]">
+                  <Briefcase className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>LIVE PROJECTS &amp; REAL-WORLD EXECUTION</span>
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline">
-                  🇮🇳 Pan-India Reach (45+ Cities)
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline">
+                  <IndiaTricolorMark />
+                  <span>Pan-India Reach (45+ Cities)</span>
                 </span>
               </div>
               <h2 className="font-display text-[1.42rem] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
@@ -926,7 +963,7 @@ export function HomeView({
               <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onOpenCollaborate('💼 Pan-India Live Project & Field Audits')}
+                  onClick={() => onOpenCollaborate('Pan-India Live Project & Field Audits')}
                   className="px-5 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-display font-bold hover:opacity-90"
                 >
                   Explore Live Project Collaborations →
@@ -957,7 +994,17 @@ export function HomeView({
                         : 'iu-card iu-hairline hover:border-[var(--border-strong)]'
                     }`}
                   >
-                    <div className="font-display font-bold text-xs">{track.buttonLabel}</div>
+                    <div className="font-display font-bold text-xs flex items-center gap-2">
+                      <VectorIcon
+                        name={track.icon}
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          selectedTrackId === track.id
+                            ? 'text-[var(--bg-primary)]'
+                            : 'text-[var(--accent-violet)]'
+                        }`}
+                      />
+                      <span>{track.buttonLabel}</span>
+                    </div>
                     <div
                       className={`text-[11px] mt-1 ${
                         selectedTrackId === track.id
@@ -974,8 +1021,12 @@ export function HomeView({
 
             <div className="iu-card rounded-2xl p-6 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech">
-                <span className="text-[var(--accent-green)] font-semibold">
-                  {activeTrack.previewBadge}
+                <span className="inline-flex items-center gap-1.5 text-[var(--accent-green)] font-semibold">
+                  <VectorIcon
+                    name={activeTrack.badgeKind === 'verified' ? 'check-circle' : 'star'}
+                    className="w-3.5 h-3.5 shrink-0"
+                  />
+                  <span>{activeTrack.previewBadge}</span>
                 </span>
                 <span className="text-[var(--text-muted)]">{activeTrack.previewCohort}</span>
               </div>
@@ -992,8 +1043,9 @@ export function HomeView({
             className="lg:col-span-6 rounded-3xl bg-[#0b0f1b] text-[#f8fafc] p-8 sm:p-10 space-y-6 border border-white/10"
           >
             <div>
-              <div className="font-mono-tech text-[11px] text-emerald-400">
-                🇮🇳 PAN-INDIA REACH (45+ CITIES)
+              <div className="font-mono-tech text-[11px] text-emerald-400 inline-flex items-center gap-2">
+                <IndiaTricolorMark />
+                <span>PAN-INDIA REACH (45+ CITIES)</span>
               </div>
               <div className="font-display text-2xl font-extrabold mt-1">
                 Delhi NCR • Mumbai • Bengaluru • Pune • Kolkata
@@ -1052,24 +1104,25 @@ export function HomeView({
             <div className="flex flex-wrap gap-2">
               {(
                 [
-                  { key: 'all', label: 'All Initiatives (13)' },
-                  { key: 'soft', label: '🎙️ Soft Skills & Stage' },
-                  { key: 'hard', label: '📊 Hard Skills & Careers' },
-                  { key: 'startups', label: '🚀 Execution & Startups' },
-                  { key: 'wellness', label: '🤍 Wellness & Global' },
-                ] as { key: InitiativeCategory; label: string }[]
+                  { key: 'all', label: 'All Initiatives (13)', icon: 'layers' },
+                  { key: 'soft', label: 'Soft Skills & Stage', icon: 'mic' },
+                  { key: 'hard', label: 'Hard Skills & Careers', icon: 'bar-chart' },
+                  { key: 'startups', label: 'Execution & Startups', icon: 'rocket' },
+                  { key: 'wellness', label: 'Wellness & Global', icon: 'heart' },
+                ] as { key: InitiativeCategory; label: string; icon: IconToken }[]
               ).map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setInitFilter(tab.key)}
-                  className={`px-4 py-2 rounded-full text-xs font-display font-bold border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-display font-bold border transition-colors ${
                     initFilter === tab.key
                       ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
                       : 'iu-hairline text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  {tab.label}
+                  <VectorIcon name={tab.icon} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{tab.label}</span>
                 </button>
               ))}
             </div>
@@ -1158,14 +1211,14 @@ export function HomeView({
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
               <button
                 type="button"
-                onClick={() => onOpenCollaborate('🏛️ College Collaboration / Campus Chapter')}
+                onClick={() => onOpenCollaborate('College Collaboration / Campus Chapter')}
                 className="px-6 py-3.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-display font-bold hover:opacity-90"
               >
                 Open a College Collab
               </button>
               <button
                 type="button"
-                onClick={() => onOpenCollaborate('💼 Pan-India Live Project & Field Audits')}
+                onClick={() => onOpenCollaborate('Pan-India Live Project & Field Audits')}
                 className="px-5 py-3.5 rounded-full border iu-hairline text-xs font-display font-bold hover:border-[var(--border-strong)]"
               >
                 Brand &amp; Audit Partnerships
@@ -1245,7 +1298,7 @@ export function HomeView({
 
             <button
               type="button"
-              onClick={() => onOpenCollaborate('🏛️ College Collaboration / Campus Chapter')}
+              onClick={() => onOpenCollaborate('College Collaboration / Campus Chapter')}
               className="px-5 py-3 rounded-full bg-[var(--accent-violet)] text-white text-xs font-display font-bold hover:opacity-90"
             >
               Request Partner Chapter Details
@@ -1343,8 +1396,9 @@ export function HomeView({
 
           <div className="lg:col-span-7 iu-card rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="space-y-2">
-              <div className="font-mono-tech text-xs text-[var(--accent-amber)]">
-                🏛️ University Immersion Program • New Delhi Edition
+              <div className="font-mono-tech text-xs text-[var(--accent-amber)] inline-flex items-center gap-1.5">
+                <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>University Immersion Program • New Delhi Edition</span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 Institutional Experiential Learning • Pedagogy, Market Sprints, Mind Games &amp;

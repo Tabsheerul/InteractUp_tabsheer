@@ -15,37 +15,69 @@ import {
 } from './components/chrome/StageModals';
 import { HomeView } from './views/HomeView';
 
-// Route-level lazy loading for crisp initial boot performance
-const SpeakerBoothView = lazy(() =>
-  import('./views/SpeakerBoothView').then((m) => ({ default: m.SpeakerBoothView }))
-);
-const StreakArenaView = lazy(() =>
-  import('./views/StreakArenaView').then((m) => ({ default: m.StreakArenaView }))
-);
-const MatchmakerView = lazy(() =>
-  import('./views/MatchmakerView').then((m) => ({ default: m.MatchmakerView }))
-);
-const ImmersionView = lazy(() =>
-  import('./views/ImmersionView').then((m) => ({ default: m.ImmersionView }))
-);
-const CommitteeView = lazy(() =>
-  import('./views/CommitteeView').then((m) => ({ default: m.CommitteeView }))
-);
+// Route-level lazy loaders + eager idle prefetch for zero-stutter page transitions
+const loadSpeakerBooth = () =>
+  import('./views/SpeakerBoothView').then((m) => ({ default: m.SpeakerBoothView }));
+const loadStreakArena = () =>
+  import('./views/StreakArenaView').then((m) => ({ default: m.StreakArenaView }));
+const loadMatchmaker = () =>
+  import('./views/MatchmakerView').then((m) => ({ default: m.MatchmakerView }));
+const loadImmersion = () =>
+  import('./views/ImmersionView').then((m) => ({ default: m.ImmersionView }));
+const loadCommittee = () =>
+  import('./views/CommitteeView').then((m) => ({ default: m.CommitteeView }));
+const loadSecondaryViews = () => import('./views/SecondaryViews');
+
+const SpeakerBoothView = lazy(loadSpeakerBooth);
+const StreakArenaView = lazy(loadStreakArena);
+const MatchmakerView = lazy(loadMatchmaker);
+const ImmersionView = lazy(loadImmersion);
+const CommitteeView = lazy(loadCommittee);
 const GalleryView = lazy(() =>
-  import('./views/SecondaryViews').then((m) => ({ default: m.GalleryView }))
+  loadSecondaryViews().then((m) => ({ default: m.GalleryView }))
 );
 const AnnouncementsView = lazy(() =>
-  import('./views/SecondaryViews').then((m) => ({ default: m.AnnouncementsView }))
+  loadSecondaryViews().then((m) => ({ default: m.AnnouncementsView }))
 );
 const StartupLaunchpadView = lazy(() =>
-  import('./views/SecondaryViews').then((m) => ({ default: m.StartupLaunchpadView }))
+  loadSecondaryViews().then((m) => ({ default: m.StartupLaunchpadView }))
 );
 const MindNutrientsView = lazy(() =>
-  import('./views/SecondaryViews').then((m) => ({ default: m.MindNutrientsView }))
+  loadSecondaryViews().then((m) => ({ default: m.MindNutrientsView }))
 );
 const ImpactReportView = lazy(() =>
-  import('./views/SecondaryViews').then((m) => ({ default: m.ImpactReportView }))
+  loadSecondaryViews().then((m) => ({ default: m.ImpactReportView }))
 );
+
+function preloadRoute(target: RouteId) {
+  switch (target) {
+    case 'booth':
+      void loadSpeakerBooth();
+      break;
+    case 'streak':
+      void loadStreakArena();
+      break;
+    case 'matchmaker':
+      void loadMatchmaker();
+      break;
+    case 'immersion':
+      void loadImmersion();
+      break;
+    case 'committee':
+    case 'committee-benefits':
+      void loadCommittee();
+      break;
+    case 'gallery':
+    case 'announcements':
+    case 'startup':
+    case 'nutrients':
+    case 'impact':
+      void loadSecondaryViews();
+      break;
+    default:
+      break;
+  }
+}
 
 function getRouteOrderIndex(id: RouteId | 'not-found'): number {
   if (id === 'committee-benefits') {
@@ -95,6 +127,28 @@ export function App() {
 
   const prevRouteRef = useRef<RouteId | 'not-found'>(route);
   const inkBleedRef = useRef<InkBleedHandle>(null);
+  const pendingSectionRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const prefetchAll = () => {
+      void loadSpeakerBooth();
+      void loadImmersion();
+      void loadCommittee();
+      void loadStreakArena();
+      void loadSecondaryViews();
+      void loadMatchmaker();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const idleId = w.requestIdleCallback(prefetchAll, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(idleId);
+    }
+    const timer = window.setTimeout(prefetchAll, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -132,7 +186,18 @@ export function App() {
   }, [applyRouteChange]);
 
   const navigate = useCallback(
-    (target: RouteId) => {
+    (target: RouteId, sectionId?: string) => {
+      if (target === route) {
+        if (sectionId) {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      preloadRoute(target);
+      pendingSectionRef.current = sectionId ?? null;
       const nextPath =
         target === 'committee-benefits'
           ? '/committee-benefits'
@@ -140,11 +205,26 @@ export function App() {
       if (window.location.pathname !== nextPath) {
         window.history.pushState({}, '', nextPath);
       }
+      // Keep current scroll position during exit so the current section transitions smoothly;
+      // scroll resets invisibly in handleExitComplete right before the incoming page enters.
       applyRouteChange(target);
-      window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [applyRouteChange]
+    [applyRouteChange, route]
   );
+
+  const handleExitComplete = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const targetSection = pendingSectionRef.current;
+    pendingSectionRef.current = null;
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      if (targetSection) {
+        window.setTimeout(() => {
+          document.getElementById(targetSection)?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    });
+  }, []);
 
   const openCollaborate = (defaultTrack?: string) => {
     setCollaborateTrack(defaultTrack);
@@ -233,20 +313,23 @@ export function App() {
       />
 
       <main className="flex-1 w-full">
-        <EstrelaPageTransition routeKey={route} direction={direction}>
+        <EstrelaPageTransition
+          routeKey={route}
+          direction={direction}
+          onExitComplete={handleExitComplete}
+        >
           <Suspense
             fallback={
-              <div className="min-h-[65vh] flex items-center justify-center pt-28 font-mono-tech text-xs text-[var(--text-muted)]">
+              <div className="min-h-[80vh] flex items-center justify-center pt-28 font-mono-tech text-xs text-[var(--text-muted)]">
                 INTERACTUP
               </div>
             }
           >
             <div className={route === 'home' ? '' : 'xl:pl-[256px]'}>{renderView()}</div>
+            <StageFooter onNavigate={navigate} />
           </Suspense>
         </EstrelaPageTransition>
       </main>
-
-      <StageFooter onNavigate={navigate} />
 
       <CompetitionsModal open={competitionsOpen} onClose={() => setCompetitionsOpen(false)} />
       <CollaborateModal

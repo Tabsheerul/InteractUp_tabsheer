@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { X, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Handshake, ShieldCheck, Trophy, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { COMPETITIONS, EXTERNAL_LINKS } from '../../data/interactupData';
+import { CompetitionStatusBadge, VectorIcon, type IconToken } from './VectorIcons';
 
 interface CompetitionsModalProps {
   open: boolean;
@@ -25,8 +26,9 @@ export function CompetitionsModal({ open, onClose }: CompetitionsModalProps) {
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b iu-hairline">
           <div>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold">
-              🏆 Active Competitions & Showcases
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold flex items-center gap-2.5">
+              <Trophy className="w-5 h-5 text-[var(--accent-amber)] shrink-0" aria-hidden="true" />
+              <span>Active Competitions &amp; Showcases</span>
             </h3>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
               Browse active public speaking showcases, debate tournaments, and wellness socials
@@ -37,9 +39,9 @@ export function CompetitionsModal({ open, onClose }: CompetitionsModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full border iu-hairline flex items-center justify-center text-lg shrink-0"
+            className="w-8 h-8 rounded-full border iu-hairline flex items-center justify-center shrink-0"
           >
-            ×
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -58,7 +60,7 @@ export function CompetitionsModal({ open, onClose }: CompetitionsModalProps) {
                 <tr key={comp.id} className="align-top">
                   <td className="py-4 pr-4 font-display font-bold min-w-[200px]">{comp.title}</td>
                   <td className="py-4 pr-4 whitespace-nowrap text-xs font-semibold text-[var(--accent-amber)]">
-                    {comp.status}
+                    <CompetitionStatusBadge status={comp.status} isHot={comp.isHot} />
                   </td>
                   <td className="py-4 pr-4 text-xs text-[var(--text-secondary)] leading-relaxed min-w-[260px]">
                     {comp.details}
@@ -90,21 +92,30 @@ interface CollaborateModalProps {
 }
 
 export function CollaborateModal({ open, onClose, defaultTrack }: CollaborateModalProps) {
-  const options = [
+  const options: { title: string; desc: string; icon: IconToken }[] = [
     {
-      title: '🏛️ College Collaboration / Campus Chapter',
+      title: 'College Collaboration / Campus Chapter',
       desc: 'Host Immersion programs, speaking/casing cohorts & launch InteractUp on campus',
+      icon: 'landmark',
     },
     {
-      title: '💼 Pan-India Live Project & Field Audits',
+      title: 'Pan-India Live Project & Field Audits',
       desc: 'Mystery Audits, Fixed Asset Audits, Stock Audits & pan-India field research',
+      icon: 'briefcase',
     },
     {
-      title: '🏆 Branded Competition & Youth Awareness',
+      title: 'Branded Competition & Youth Awareness',
       desc: 'End-to-end flagship competitions & authentic campus branding across India',
+      icon: 'trophy',
     },
   ];
   const [selected, setSelected] = useState(defaultTrack || options[0].title);
+
+  useEffect(() => {
+    if (open) {
+      setSelected(defaultTrack || options[0].title);
+    }
+  }, [open, defaultTrack]);
 
   if (!open) return null;
 
@@ -128,7 +139,10 @@ export function CollaborateModal({ open, onClose, defaultTrack }: CollaborateMod
       >
         <div className="flex items-start justify-between gap-4 pb-3 border-b iu-hairline">
           <div>
-            <h3 className="font-display text-xl font-extrabold">🤝 Collaborate With InteractUp</h3>
+            <h3 className="font-display text-xl font-extrabold flex items-center gap-2.5">
+              <Handshake className="w-5 h-5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+              <span>Collaborate With InteractUp</span>
+            </h3>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
               Choose how your college or organization would like to partner with InteractUp&apos;s
               pan-India network (6,000+ members across 45+ campuses):
@@ -138,9 +152,9 @@ export function CollaborateModal({ open, onClose, defaultTrack }: CollaborateMod
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full border iu-hairline flex items-center justify-center text-lg shrink-0"
+            className="w-8 h-8 rounded-full border iu-hairline flex items-center justify-center shrink-0"
           >
-            ×
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -153,14 +167,19 @@ export function CollaborateModal({ open, onClose, defaultTrack }: CollaborateMod
                 setSelected(opt.title);
                 openWhatsApp(opt.title);
               }}
-              className={`w-full text-left p-4 rounded-xl border transition-colors ${
+              className={`w-full text-left p-4 rounded-xl border transition-colors flex items-start gap-3.5 ${
                 selected === opt.title
                   ? 'border-[var(--accent-violet)] bg-[var(--bg-subtle)]'
                   : 'iu-hairline hover:border-[var(--border-strong)]'
               }`}
             >
-              <div className="font-display font-bold text-sm">{opt.title}</div>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">{opt.desc}</p>
+              <span className="w-9 h-9 rounded-lg bg-[var(--bg-elevated)] border iu-hairline flex items-center justify-center text-[var(--accent-violet)] shrink-0 mt-0.5">
+                <VectorIcon name={opt.icon} className="w-4 h-4" />
+              </span>
+              <div>
+                <div className="font-display font-bold text-sm">{opt.title}</div>
+                <p className="text-xs text-[var(--text-secondary)] mt-1">{opt.desc}</p>
+              </div>
             </button>
           ))}
         </div>

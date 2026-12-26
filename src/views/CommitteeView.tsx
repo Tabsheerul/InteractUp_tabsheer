@@ -1,4 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
+import { ArrowRight, Gem, Handshake, Landmark, LayoutGrid, Orbit } from 'lucide-react';
+import { VectorIcon } from '../components/chrome/VectorIcons';
 import { useScrollParallax } from '../lib/useScrollParallax';
 import {
   COMMITTEE_MEMBERS,
@@ -35,11 +37,13 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
 
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2 text-xs font-bold">
-            <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline">
-              🏛️ EXECUTIVE &amp; VOLUNTEER PRIVILEGE CHARTER
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline">
+              <Landmark className="w-3.5 h-3.5 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+              <span>EXECUTIVE &amp; VOLUNTEER PRIVILEGE CHARTER</span>
             </span>
-            <span className="px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-amber)]">
-              💎 CAREER VAULT &amp; ANNUAL COMMUNITY ENDOWMENT
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border iu-hairline text-[var(--accent-amber)]">
+              <Gem className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>CAREER VAULT &amp; ANNUAL COMMUNITY ENDOWMENT</span>
             </span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-black">
@@ -55,7 +59,9 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
           {COMMITTEE_PRIVILEGES.map((p) => (
             <div key={p.title} className="iu-card rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="text-xl">{p.icon}</div>
+                <div className="w-10 h-10 rounded-xl bg-[var(--bg-subtle)] border iu-hairline flex items-center justify-center text-[var(--accent-violet)]">
+                  <VectorIcon name={p.icon} className="w-5 h-5" />
+                </div>
                 <div className="text-[11px] font-bold text-[var(--accent-violet)]">{p.kicker}</div>
                 <h2 className="font-display font-bold text-lg">{p.title}</h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -81,9 +87,11 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
             href={EXTERNAL_LINKS.whatsappDirect}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
           >
-            🤝 Want to volunteer for NGO &amp; become Core Committee Member →
+            <Handshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Want to volunteer for NGO &amp; become Core Committee Member</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -109,8 +117,9 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
 
       <div data-parallax="18" className="iu-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="font-display font-bold text-lg">
-            🏛️ National Core Committee Directory
+          <div className="font-display font-bold text-lg flex items-center gap-2">
+            <Landmark className="w-4 h-4 text-[var(--accent-violet)] shrink-0" aria-hidden="true" />
+            <span>National Core Committee Directory</span>
           </div>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Recognizing dedicated student leadership and alumni who steered InteractUp across
@@ -120,9 +129,11 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
         <button
           type="button"
           onClick={() => onNavigate('committee-benefits')}
-          className="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
+          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold"
         >
-          💎 Benefits of National Core Committee Member →
+          <Gem className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>Benefits of National Core Committee Member</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         </button>
       </div>
 
@@ -133,9 +144,19 @@ export function CommitteeView({ showBenefits = false, onNavigate }: CommitteeVie
         <button
           type="button"
           onClick={() => setOrbitalMode((v) => !v)}
-          className="px-4 py-2 rounded-xl border iu-hairline text-xs font-bold"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border iu-hairline text-xs font-bold"
         >
-          {orbitalMode ? '👁️ See All' : '🪐 Return to 3D Orbital Animation'}
+          {orbitalMode ? (
+            <>
+              <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>See All</span>
+            </>
+          ) : (
+            <>
+              <Orbit className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Return to 3D Orbital Animation</span>
+            </>
+          )}
         </button>
       </div>
 

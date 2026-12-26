@@ -1,3 +1,5 @@
+import type { IconToken } from '../components/chrome/VectorIcons';
+
 export type RouteId =
   | 'home'
   | 'immersion'
@@ -107,26 +109,35 @@ export const EXTERNAL_LINKS = {
   },
 };
 
-export const HERO_ROTATING_SLIDES = [
+export const HERO_ROTATING_SLIDES: {
+  title: string;
+  subtitle: string;
+  image: string;
+  icon: IconToken;
+}[] = [
   {
-    title: 'Do you want to make friends? 🤍',
+    title: 'Do you want to make friends?',
     subtitle: 'Connect with genuine, supportive student builders in curated wellness circles.',
     image: '/assets/images/hologram_friends.png',
+    icon: 'heart',
   },
   {
-    title: 'Want to improve public speaking? 🗣',
+    title: 'Want to improve public speaking?',
     subtitle: "Crush stage anxiety and speaking fear in Mrs. Shweta Shukla's small-group fluency sessions.",
     image: '/assets/images/hologram_speaking.png',
+    icon: 'mic',
   },
   {
-    title: 'Ready to eliminate stage fear? 🔥',
+    title: 'Ready to eliminate stage fear?',
     subtitle: 'Join our weekend active debates, impromptu games, and certified showcases.',
     image: '/assets/images/hologram_stage.png',
+    icon: 'flame',
   },
   {
-    title: 'Looking for organic networking? 🤝',
+    title: 'Looking for organic networking?',
     subtitle: 'Exchange referrals, operations skills, and build zero-ego career alliances.',
     image: '/assets/images/hologram_networking.png',
+    icon: 'handshake',
   },
 ];
 
@@ -134,6 +145,7 @@ export interface CompetitionItem {
   id: string;
   title: string;
   status: string;
+  isHot?: boolean;
   details: string;
   url: string;
 }
@@ -142,7 +154,8 @@ export const COMPETITIONS: CompetitionItem[] = [
   {
     id: 'be-a-cofounder',
     title: "Be a Co-Founder: Build India's Next Social Experiences Brand",
-    status: '🔥 Active Competition',
+    status: 'Active Competition',
+    isHot: true,
     details:
       "Be a Co-Founder: Build India's Next Social Experiences Brand is an experiential entrepreneurship competition by InteractUp, designed for aspiring entrepreneurs who want to move beyond business ideas and build a real, scalable venture in the social experiences industry. Participants will work on identifying market opportunities, developing innovative concepts, designing business models, planning operations, building customer acquisition strategies and solving real-world business challenges. This is not just a business-plan competition but an opportunity to demonstrate your entrepreneurial capabilities, with the strongest performers potentially joining the venture as Co-Founders or founding-team leaders. An investment opportunity of up to ₹1,00,000 awaits the most promising venture, subject to evaluation and mutually agreed terms.",
     url: 'https://unstop.com/competitions/be-a-co-founder-strangers-meet-and-event-hosting-interactup-1825465',
@@ -150,7 +163,8 @@ export const COMPETITIONS: CompetitionItem[] = [
   {
     id: 'nexus-hackathon',
     title: 'InteractUp Nexus National Hackathon',
-    status: '🔥 Active Competition',
+    status: 'Active Competition',
+    isHot: true,
     details:
       "InteractUp NEXUS National Hackathon is a multi-round, project-based competition where innovation meets technology. Participants will redesign, develop and deploy a functional version of InteractUp's website, pushing the boundaries of creativity, UI/UX and technology using any tools, including AI. With a ₹50,000 prize pool, an additional ₹50,000 exceptional-work bonus and internship opportunities, NEXUS challenges aspiring innovators to turn bold ideas into real-world digital experiences.",
     url: 'https://unstop.com/hackathons/interactup-nexus-national-hackathon-interactup-1828645',
@@ -158,7 +172,8 @@ export const COMPETITIONS: CompetitionItem[] = [
   {
     id: 'great-debate',
     title: 'The Great Debate: Delimitation and The Future of Political Representation',
-    status: '🔥 Active Competition',
+    status: 'Active Competition',
+    isHot: true,
     details:
       "The Great Debate: Delimitation and the Future of Political Representation is a national-level debate competition that invites students and young professionals to explore one of India's most significant democratic and constitutional questions. Centred on the balance between population-based representation and federal fairness, the competition challenges participants to examine how delimitation could shape India's political landscape, influence regional representation and impact democratic equality. Through assigned-side arguments, crossfire and surprise motions, participants will test their critical thinking, research, public speaking, rebuttal and quick decision-making skills while engaging with opposing perspectives. The competition aims to create an intellectually stimulating platform where ideas are challenged, assumptions are questioned and the strongest arguments prevail.",
     url: 'https://unstop.com/competitions/the-great-debate-delimitation-and-the-future-of-political-representation-interactup-1839490',
@@ -167,7 +182,8 @@ export const COMPETITIONS: CompetitionItem[] = [
     id: 'valuation-vanguard',
     title:
       'Valuation Vanguard 2026 (live Mentorship: Financial Modelling and Valuation from Basics to Advanced)',
-    status: '🔥 Active Competition',
+    status: 'Active Competition',
+    isHot: true,
     details:
       'Valuation Vanguard 2026 is a finance-focused competition designed for students and finance enthusiasts interested in investment banking, financial modeling, company valuation, equity research, and corporate finance. Participants will attend free live mentorship sessions covering financial modeling, valuation techniques, investment research, and report writing, followed by a practical research challenge where they select a company, analyze its business model, industry, financial performance, growth opportunities, risks, and valuation, and present their findings through a concise research report. The competition aims to provide hands-on learning, industry exposure, networking opportunities, career guidance, and recognition while helping participants develop practical finance and analytical skills.',
     url: 'https://unstop.com/competitions/valuation-vanguard-2026-live-mentorship-financial-modelling-and-valuation-from-basics-to-advanced-interactu-1839496',
@@ -232,8 +248,10 @@ export const STATS_ITEMS = [
 
 export interface LiveProjectTrack {
   id: string;
+  icon: IconToken;
   buttonLabel: string;
   buttonSub: string;
+  badgeKind: 'verified' | 'featured';
   previewBadge: string;
   previewCohort: string;
   previewTitle: string;
@@ -243,9 +261,11 @@ export interface LiveProjectTrack {
 export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   {
     id: 'mystery-audit',
-    buttonLabel: '🕵️ Mystery Audit',
+    icon: 'search-check',
+    buttonLabel: 'Mystery Audit',
     buttonSub: 'Past Live Project — Pan-India store, branch & customer experience audits',
-    previewBadge: '✓ Past Live Project • Pan-India',
+    badgeKind: 'verified',
+    previewBadge: 'Past Live Project • Pan-India',
     previewCohort: 'Pan-India Multidisciplinary Cohort',
     previewTitle: 'Mystery Audit',
     previewDescription:
@@ -253,9 +273,11 @@ export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   },
   {
     id: 'fixed-asset',
-    buttonLabel: '🏢 Fixed Asset Audit',
+    icon: 'building',
+    buttonLabel: 'Fixed Asset Audit',
     buttonSub: 'Past Live Project — Physical asset verification, tagging & location reconciliation',
-    previewBadge: '✓ Past Live Project • Pan-India',
+    badgeKind: 'verified',
+    previewBadge: 'Past Live Project • Pan-India',
     previewCohort: 'Pan-India Audit & Operations Taskforce',
     previewTitle: 'Fixed Asset Audit',
     previewDescription:
@@ -263,9 +285,11 @@ export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   },
   {
     id: 'stock-audit',
-    buttonLabel: '📦 Stock Audit',
+    icon: 'package-check',
+    buttonLabel: 'Stock Audit',
     buttonSub: 'Past Live Project — Warehouse & retail physical inventory verification',
-    previewBadge: '✓ Past Live Project • Pan-India',
+    badgeKind: 'verified',
+    previewBadge: 'Past Live Project • Pan-India',
     previewCohort: 'Trained Pan-India Field Audit Teams',
     previewTitle: 'Stock Audit',
     previewDescription:
@@ -273,9 +297,11 @@ export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   },
   {
     id: 'market-research',
-    buttonLabel: '📊 Pan-India Market & Youth Research',
+    icon: 'bar-chart',
+    buttonLabel: 'Pan-India Market & Youth Research',
     buttonSub: 'Pan-India Track — Primary field surveys, retail checks & youth consumer insights',
-    previewBadge: '★ Pan-India Live Project Track',
+    badgeKind: 'featured',
+    previewBadge: 'Pan-India Live Project Track',
     previewCohort: '45+ Campus Research Network',
     previewTitle: 'Pan-India Market & Youth Research',
     previewDescription:
@@ -283,9 +309,11 @@ export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   },
   {
     id: 'campus-activation',
-    buttonLabel: '📣 Campus Activation & Youth Awareness',
+    icon: 'megaphone',
+    buttonLabel: 'Campus Activation & Youth Awareness',
     buttonSub: 'Pan-India Track — 45+ campus outreach, product launches & brand awareness drives',
-    previewBadge: '★ Pan-India Live Project Track',
+    badgeKind: 'featured',
+    previewBadge: 'Pan-India Live Project Track',
     previewCohort: 'National Corporate & Skill Teams',
     previewTitle: 'Campus Activation & Youth Awareness',
     previewDescription:
@@ -293,9 +321,11 @@ export const LIVE_PROJECT_TRACKS: LiveProjectTrack[] = [
   },
   {
     id: 'corporate-collab',
-    buttonLabel: '🤝 Corporate Collaborations & Competitions',
+    icon: 'handshake',
+    buttonLabel: 'Corporate Collaborations & Competitions',
     buttonSub: 'Pan-India Track — Custom corporate collaborations, case leagues & managed competitions',
-    previewBadge: '★ Pan-India Live Project Track',
+    badgeKind: 'featured',
+    previewBadge: 'Pan-India Live Project Track',
     previewCohort: 'Turnkey Competition Operations',
     previewTitle: 'Managed Corporate Competitions',
     previewDescription:
@@ -672,9 +702,15 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   { name: 'Nikhil', role: 'Core Member', tagline: 'Energetic | People-oriented | Cultivated mind', image: '/assets/images/committee/nikhil.png' },
 ];
 
-export const COMMITTEE_PRIVILEGES = [
+export const COMMITTEE_PRIVILEGES: {
+  icon: IconToken;
+  kicker: string;
+  title: string;
+  description: string;
+  foot: string;
+}[] = [
   {
-    icon: '📄',
+    icon: 'file-text',
     kicker: 'Onboarding Credential',
     title: 'Official Executive Offer Letter',
     description:
@@ -682,7 +718,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Issued on formal corporate stationery',
   },
   {
-    icon: '🎓',
+    icon: 'graduation-cap',
     kicker: 'End of Tenure',
     title: 'Certificate of Tenure Completion',
     description:
@@ -690,7 +726,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Includes verifiable credential code',
   },
   {
-    icon: '🖋️',
+    icon: 'pen-tool',
     kicker: "Founder's Office",
     title: 'Letter of Recommendation (LOR)',
     description:
@@ -698,7 +734,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Signed by Founders & Board',
   },
   {
-    icon: '🌐',
+    icon: 'globe',
     kicker: 'Lifetime Access',
     title: 'InteractUp Executive Alum Guild',
     description:
@@ -706,7 +742,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Post-tenure executive network',
   },
   {
-    icon: '💼',
+    icon: 'briefcase',
     kicker: '20-Year Sovereign Board Fund',
     title: 'Board Share & 20-Year Profit Endowment',
     description:
@@ -714,7 +750,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Long-term board profit distribution',
   },
   {
-    icon: '🤝',
+    icon: 'handshake',
     kicker: 'Annual Contribution Pool',
     title: 'Community Fund',
     description:
@@ -722,7 +758,7 @@ export const COMMITTEE_PRIVILEGES = [
     foot: 'Distributed at end of tenure in contribution ratio',
   },
   {
-    icon: '✨',
+    icon: 'sparkles',
     kicker: 'Milestone Unlocks',
     title: 'Many More Sovereign Privileges',
     description: 'Classified institutional benefits will be unsealed as milestones are conquered.',

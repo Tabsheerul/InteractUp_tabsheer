@@ -94,7 +94,7 @@ export function CurvedStageRail({ activeRoute, onNavigate }: CurvedStageRailProp
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onClick={() => onNavigate(item.id)}
                 style={{ transform: `translateX(${curveX}px)` }}
-                className={`group relative flex items-center gap-2.5 rounded-full px-3.5 py-2 max-w-[196px] text-left cursor-pointer transition-all duration-300 ease-in-out ${
+                className={`group relative flex items-center gap-2.5 rounded-full px-3.5 py-2 max-w-[196px] text-left cursor-pointer transition-transform duration-300 ease-out ${
                   isActive
                     ? 'text-[var(--bg-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'

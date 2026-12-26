@@ -3,7 +3,7 @@ import { useScrollParallax } from '../../lib/useScrollParallax';
 import { EXTERNAL_LINKS, type RouteId } from '../../data/interactupData';
 
 interface StageFooterProps {
-  onNavigate: (route: RouteId) => void;
+  onNavigate: (route: RouteId, sectionId?: string) => void;
 }
 
 const LETTER_ROUTES: { letter: string; label: string; route: RouteId }[] = [
@@ -87,14 +87,7 @@ export function StageFooter({ onNavigate }: StageFooterProps) {
                   href="#home-initiatives-section"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('home');
-                    window.setTimeout(
-                      () =>
-                        document
-                          .getElementById('home-initiatives-section')
-                          ?.scrollIntoView({ behavior: 'smooth' }),
-                      80
-                    );
+                    onNavigate('home', 'home-initiatives-section');
                   }}
                   className="text-slate-300 hover:text-white transition-colors"
                 >
